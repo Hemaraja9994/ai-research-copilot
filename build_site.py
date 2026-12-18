@@ -238,7 +238,7 @@ def build_agent():
   <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
-<p class="small">The AI steps run on a shared free key with a daily limit. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
+<p class="small">The AI steps run on a shared free key, so each device gets about 10 agent runs an hour. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 """
     page("agent.html", "AI agent", body, ("agent.js",))
 

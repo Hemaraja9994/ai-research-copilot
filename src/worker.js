@@ -35,6 +35,10 @@ export default {
       const body = await request.json().catch(() => ({}));
       const gate = checkGate(body, env);
       if (gate) return json({ error: gate }, 403);
+      if (url.pathname === "/api/plan") {
+        const limited = await overLimit(request, env);
+        if (limited) return json({ error: limited }, 429);
+      }
       if (url.pathname === "/api/plan") return json(await plan(body, env));
       if (url.pathname === "/api/summarise") return json(await summarise(body, env));
       return json({ error: "Unknown route." }, 404);
@@ -43,6 +47,29 @@ export default {
     }
   },
 };
+
+// Usage limit: about RUNS_PER_HOUR agent runs per person (by network address) per hour,
+// plus a short burst guard through Cloudflare's rate-limit binding when it is set up.
+const RUNS_PER_HOUR = 10;
+const runLog = new Map(); // address -> list of run times (kept in this Worker copy's memory)
+
+async function overLimit(request, env) {
+  const who = request.headers.get("cf-connecting-ip") || "unknown";
+  const msg = "You have used the agent many times in a short while. Please try again in a little while; the PubMed search and the prompts still work.";
+  if (env.AGENT_LIMIT && typeof env.AGENT_LIMIT.limit === "function") {
+    try {
+      const { success } = await env.AGENT_LIMIT.limit({ key: who });
+      if (!success) return msg;
+    } catch {}
+  }
+  const now = Date.now();
+  const recent = (runLog.get(who) || []).filter((t) => now - t < 3600e3);
+  if (recent.length >= RUNS_PER_HOUR) return `This device has used its ${RUNS_PER_HOUR} agent runs for this hour. Please try again later; the PubMed search and the prompts still work.`;
+  recent.push(now);
+  runLog.set(who, recent);
+  if (runLog.size > 5000) runLog.clear();
+  return null;
+}
 
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
