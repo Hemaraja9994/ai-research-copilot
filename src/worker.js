@@ -64,7 +64,7 @@ function status(env) {
 
 function checkGate(body, env) {
   if (env.WORKSHOP_CODE && String(body.code || "").trim() !== String(env.WORKSHOP_CODE).trim()) {
-    return "Please enter the workshop code shown on the screen.";
+    return "Please enter the access code.";
   }
   const q = String(body.question || "");
   if (q.length > MAX_QUESTION) return `Please keep the question under ${MAX_QUESTION} characters.`;

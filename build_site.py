@@ -62,7 +62,7 @@ def page(fname, title, body, scripts=()):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)} | From Idea to Impact</title>
-<meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<meta name="description" content="Hands-on AI tools, a research agent, prompts and skill files for faculty and students doing research.">
 <meta name="theme-color" content="#12284a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,8 +71,8 @@ def page(fname, title, body, scripts=()):
 </head>
 <body class="{'home' if is_home else 'inner'}">
 <div class="strip"><div class="wrap">
-  <span>{icon("spark", "sico")} Annual Workshop on Research Methodology, YSAHS</span>
-  <span class="strip-r">{icon("check", "sico")} Day 2 &middot; Wed 6 Jan 2027 &middot; 1:30 to 2:30 pm</span>
+  <span>{icon("spark", "sico")} AI research co-pilot for faculty and students</span>
+  <span class="strip-r">{icon("check", "sico")} Free to use &middot; no sign-up</span>
 </div></div>
 <header class="top" id="top">
   <div class="wrap"><div class="bar">
@@ -96,11 +96,6 @@ def page(fname, title, body, scripts=()):
 <footer class="foot">
   <div class="wrap cols">
     <div>
-      <h3>About this session</h3>
-      <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital.</p>
-      <p>Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
-    </div>
-    <div>
       <h3>Pages</h3>
       <ul class="flinks">{links}</ul>
     </div>
@@ -122,7 +117,6 @@ def page(fname, title, body, scripts=()):
       </ul>
     </div>
   </div>
-  <div class="fbar"><div class="wrap">Made for the YSAHS research methodology workshop. Practice data on this site is synthetic.</div></div>
 </footer>
 <a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
 {js}
@@ -159,30 +153,30 @@ def build_index():
         f'<a class="tile reveal" href="{h}">{icon(ic)}<h3>{E(t)}</h3><p>{E(d)}</p><span class="more">Open <span class="arr">&rarr;</span></span></a>'
         for h, ic, t, d in tiles
     )
-    kicker = "".join(f'<span style="--i:{i}">{"&nbsp;" if ch == " " else E(ch)}</span>' for i, ch in enumerate("Research methodology workshop"))
+    kicker = "".join(f'<span style="--i:{i}">{"&nbsp;" if ch == " " else E(ch)}</span>' for i, ch in enumerate("For faculty and students"))
     body = f"""
 <section class="hero">
   <div class="hero-text">
-    <p class="kicker" aria-label="Research methodology workshop">{kicker}</p>
+    <p class="kicker" aria-label="For faculty and students">{kicker}</p>
     <h1>From idea to impact: AI as your research co-pilot</h1>
     <div class="cta"><a class="btn yellow" href="agent.html">Try the research agent <span class="arr">&rarr;</span></a><a class="btn ghost" href="prompts.html">Open the prompts <span class="arr">&rarr;</span></a></div>
   </div>
   <div class="hero-side">
     <p class="lead">A live research agent, a PubMed search box, prompts for every stage of research, AI platforms from India and abroad, add-ons and skill files: everything from the session in one place.</p>
-    <div class="callrow"><span class="callico">{icon("agent", "cico")}</span><span><small>Hands-on lab, built for this session</small><b>Plan, search, summarise, verify</b></span></div>
+    <div class="callrow"><span class="callico">{icon("agent", "cico")}</span><span><small>Hands-on research lab</small><b>Plan, search, summarise, verify</b></span></div>
   </div>
 </section>
 
 <section class="infotiles">
-  <div class="itile t-grey reveal"><div class="ihead"><h3>Session</h3>{icon("spark", "tico")}</div><p>Wednesday 6 January 2027, 1:30 to 2:30 pm. Day 2 of the workshop, after statistics and before proposal writing.</p></div>
-  <div class="itile t-blue reveal"><div class="ihead"><h3>Who it is for</h3>{icon("globe", "tico")}</div><p>Faculty and first-year PG students of MSc, MPH and MHA programmes. No coding needed.</p></div>
-  <div class="itile t-yellow reveal"><div class="ihead"><h3>Bring</h3>{icon("pen", "tico")}</div><p>A phone or laptop, and one research idea from your own stream to test in the agent.</p></div>
+  <div class="itile t-grey reveal"><div class="ihead"><h3>Open to all</h3>{icon("spark", "tico")}</div><p>Free for faculty and students to try any time, on a phone or a laptop. No account needed.</p></div>
+  <div class="itile t-blue reveal"><div class="ihead"><h3>Who it is for</h3>{icon("globe", "tico")}</div><p>Faculty, PG and UG students in allied health, MPH, MHA and related programmes. No coding needed.</p></div>
+  <div class="itile t-yellow reveal"><div class="ihead"><h3>How to start</h3>{icon("pen", "tico")}</div><p>Take one research idea from your own work, run it through the agent, then check what it found.</p></div>
 </section>
 
 <section class="split">
   <blockquote class="quote reveal">
     <p>The tool can draft, search and summarise. Only you can check it, sign it and defend it.</p>
-    <footer><span class="sig">Verify &middot; De-identify &middot; Disclose</span><span class="role">the three habits for this session</span></footer>
+    <footer><span class="sig">Verify &middot; De-identify &middot; Disclose</span><span class="role">three habits for using AI in research</span></footer>
   </blockquote>
   <div class="split-main">
     <h2 class="title">Everything from the session, in one place</h2>
@@ -191,7 +185,7 @@ def build_index():
 </section>
 
 <section class="band-grey">
-  <h2 class="title center">Hands-on: three exercises in 15 minutes</h2>
+  <h2 class="title center">Try it: three exercises in 15 minutes</h2>
   <div class="grid three">
     <article class="card step reveal"><span class="num">01</span><h3>Question to search</h3><p>Open the <a href="agent.html">AI agent</a>. Type an idea from your own stream, for example <i>"waiting time in the OPD of a tertiary hospital"</i> (MHA) or <i>"anaemia in adolescent girls in Dakshina Kannada"</i> (MPH). Watch it build a PICO and a PubMed search, then search PubMed live.</p></article>
     <article class="card step reveal"><span class="num">02</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts.</p></article>
@@ -200,10 +194,10 @@ def build_index():
 </section>
 
 <section>
-  <h2 class="title center">How this fits the two days</h2>
+  <h2 class="title center">Where it helps in a research project</h2>
   <div class="grid">
-    <article class="card reveal"><span class="daytag">Day 1</span><h3>Question, ethics, literature</h3><p>Aims, objectives and hypothesis; research ethics; literature search and library e-resources. Here: the agent and prompts help you sharpen a question and draft a search, and the ethics prompts help you prepare documents. The library session tells you what Yenepoya subscribes to: use that first.</p></article>
-    <article class="card reveal"><span class="daytag">Day 2</span><h3>Design, statistics, proposal</h3><p>Research approaches; common statistical tests; proposal writing. Here: prompts for choosing a design and a test, writing analysis code, and drafting each part of a proposal. Your statistician and guide still check every choice.</p></article>
+    <article class="card reveal"><span class="daytag">Early stages</span><h3>Question, ethics, literature</h3><p>Sharpen aims, objectives and a hypothesis, draft a search, and prepare ethics documents with the agent and prompts. Your library's e-resources come first for the full search.</p></article>
+    <article class="card reveal"><span class="daytag">Later stages</span><h3>Design, statistics, proposal</h3><p>Prompts help you choose a design and a test, write analysis code and draft each part of a proposal. Your statistician and guide still check every choice.</p></article>
   </div>
 </section>
 
@@ -232,7 +226,7 @@ def build_agent():
   <label for="q"><b>Your research idea</b> (no patient or personal data)</label>
   <textarea id="q" rows="3" maxlength="600" placeholder="e.g. Does a WhatsApp reminder improve follow-up visits after cataract surgery?"></textarea>
   <div class="row">
-    <input id="code" type="text" placeholder="Workshop code (shown on screen)" hidden>
+    <input id="code" type="text" placeholder="Access code" hidden>
     <button id="run" class="btn solid">Run the agent</button>
   </div>
   <p class="small">Examples: <a href="#" class="ex">Prevalence of hypertension among fishermen in coastal Karnataka</a> · <a href="#" class="ex">Effect of a discharge-process redesign on discharge time in a tertiary hospital</a> · <a href="#" class="ex">Exercise during haemodialysis and fatigue</a></p>
@@ -244,7 +238,7 @@ def build_agent():
   <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
-<p class="small">The AI steps run on a shared key for this workshop. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
+<p class="small">The AI steps run on a shared free key with a daily limit. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 """
     page("agent.html", "AI agent", body, ("agent.js",))
 

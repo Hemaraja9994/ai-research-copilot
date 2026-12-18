@@ -73,7 +73,7 @@ STAGES = [
    "The Ethics Committee decides, not the AI."),
   ("De-identify before you paste", "Any",
    "List every type of information I must remove or replace before pasting clinical or survey data into an AI tool, with an example of a safe replacement for each (for example, hospital number becomes P001).",
-   "The rule for the workshop: no real patient data in any AI tool."),
+   "The rule: no real patient data in any AI tool."),
   ("AI disclosure statement", "Any",
    "Write a short statement for my manuscript disclosing how I used AI tools: [tool names and versions] for [language editing / search ideas / code for analysis]. State that the authors checked all outputs and take responsibility. Follow ICMJE recommendations.",
    "Check the target journal's own AI policy too."),
@@ -81,7 +81,7 @@ STAGES = [
  ("analyse", "6. Data analysis", [
   ("Which statistical test?", "Any",
    "My objective is [to compare fatigue scores before and after 8 weeks of exercise in the same patients]. The outcome is [a 0 to 10 score], measured [twice in the same people], n = [40]. Which statistical test fits, what are its assumptions, how do I check them, and what is the non-parametric alternative?",
-   "Confirm with the statistician; Dr Asha Kamath's session covers the tests in depth."),
+   "Confirm the test with your statistician."),
   ("Write the analysis code", "MSc",
    "I have a CSV with columns [id, age, sex, fatigue_pre, fatigue_post, group]. Write a commented R (or Python) script that: checks for missing values, gives descriptive statistics by group, tests normality of the change score, runs the appropriate test, and saves a table and a plot. Explain each step in plain language.",
    "Run it on synthetic data first. Re-check the key result in JASP or jamovi."),

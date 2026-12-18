@@ -176,7 +176,7 @@ code{background:var(--grey);padding:1px 6px;border-radius:6px}
 
 /* footer */
 .foot{background:var(--navy3);color:#b9c6da;margin-top:56px;font-size:15px}
-.foot .cols{display:grid;grid-template-columns:1.2fr .7fr 1fr 1.3fr;gap:36px;padding-top:52px;padding-bottom:36px}
+.foot .cols{display:grid;grid-template-columns:.8fr 1fr 1.3fr;gap:36px;padding-top:52px;padding-bottom:36px}
 .foot h3{color:#fff;font-size:18px;margin:0 0 14px}
 .foot strong{color:#fff}
 .foot p{margin:.4em 0}
