@@ -363,7 +363,7 @@ def build_agent():
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
 <div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button><button class="btn line" id="agent-log">Download search log (CSV) →</button></div>
-<p class="small">The AI steps run on a shared free key, so each device gets about 10 agent runs an hour. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
+<p class="small">The AI steps run on a shared free key, so each network address gets about 10 agent runs an hour (phones on the same Wi-Fi share them). Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 """
     body = body.replace("{prog_opts}", prog_opts)
     page("agent.html", "AI agent", body, ("agent.js", "export.js"))

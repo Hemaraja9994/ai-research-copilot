@@ -55,7 +55,7 @@ export default {
 
 // Usage limit: about RUNS_PER_HOUR agent runs per person (by network address) per hour,
 // plus a short burst guard through Cloudflare's rate-limit binding when it is set up.
-const RUNS_PER_HOUR = 10;
+const RUNS_PER_HOUR = 10; // default; set a RUNS_PER_HOUR variable in Cloudflare to change it without code
 const runLog = new Map(); // address -> list of run times (kept in this Worker copy's memory)
 
 async function overLimit(request, env) {
@@ -67,9 +67,10 @@ async function overLimit(request, env) {
       if (!success) return msg;
     } catch {}
   }
+  const cap = Math.max(1, parseInt(env.RUNS_PER_HOUR, 10) || RUNS_PER_HOUR);
   const now = Date.now();
   const recent = (runLog.get(who) || []).filter((t) => now - t < 3600e3);
-  if (recent.length >= RUNS_PER_HOUR) return `This device has used its ${RUNS_PER_HOUR} agent runs for this hour. Please try again later; the PubMed search and the prompts still work.`;
+  if (recent.length >= cap) return `This network has used its ${cap} agent runs for this hour. Try again later, or switch to mobile data; the PubMed search and the prompts still work.`;
   recent.push(now);
   runLog.set(who, recent);
   if (runLog.size > 5000) runLog.clear();
