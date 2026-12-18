@@ -24,7 +24,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) {
-      return env.ASSETS.fetch(request);
+      const asset = await env.ASSETS.fetch(request);
+      const headers = new Headers(asset.headers);
+      headers.set("x-content-type-options", "nosniff");
+      headers.set("referrer-policy", "strict-origin-when-cross-origin");
+      headers.set("x-frame-options", "SAMEORIGIN");
+      return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
     }
     try {
       if (url.pathname === "/api/status") return json(status(env));
@@ -74,7 +79,12 @@ async function overLimit(request, env) {
 function json(obj, status = 200) {
   return new Response(JSON.stringify(obj), {
     status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      "referrer-policy": "strict-origin-when-cross-origin",
+    },
   });
 }
 
@@ -95,11 +105,19 @@ function checkGate(body, env) {
   }
   const q = String(body.question || "");
   if (q.length > MAX_QUESTION) return `Please keep the question under ${MAX_QUESTION} characters.`;
-  // Simple guard against pasted personal data: long digit runs (phone, Aadhaar, IP numbers) and email addresses.
-  if (/\d{8,}/.test(q.replace(/\s/g, "")) || /[\w.+-]+@[\w-]+\.[\w.]+/.test(q)) {
+  if (looksPersonal(q)) {
     return "This looks like it contains a phone number, ID number or email. Never enter patient or personal data here.";
   }
   return null;
+}
+
+// Emails, Aadhaar written as 4-4-4, and runs of 10 digits or more (a mobile or a longer ID).
+// A PMID is 7 or 8 digits, so it is not an ID. A labelled PMID is removed before the digit check.
+function looksPersonal(q) {
+  if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(q)) return true;
+  if (/\b\d{4}\s+\d{4}\s+\d{4}\b/.test(q)) return true;
+  const stripped = String(q).replace(/\bpmid\s*:?\s*\d{7,8}\b/gi, " ");
+  return /\d{10,}/.test(stripped.replace(/\s/g, ""));
 }
 
 // ---------- AI calls ----------
@@ -163,11 +181,14 @@ async function plan(body, env) {
   const question = String(body.question || "").trim();
   if (question.length < 10) throw new Error("Please type a research idea of at least a few words.");
   const system = [
-    "You are a research methods tutor for postgraduate students in allied health, public health and hospital administration in India.",
-    "Turn the student's idea into a searchable research question. Choose the best framework: PICO (interventions), PECO (exposures), PIRD (diagnostic accuracy), PEO or SPIDER (qualitative), PCC (scoping reviews).",
-    "Write a PubMed search string that combines MeSH terms (with [Mesh]) and free-text synonyms (with [tiab]) using OR within a concept and AND between concepts. Do not add date or language limits.",
-    "Judge the question against FINER (Feasible, Interesting, Novel, Ethical, Relevant) in one short line each.",
-    "Never invent studies, authors or PMIDs. Reply with JSON only.",
+    "You are a research methods tutor for first-year postgraduates in allied health, public health and hospital administration in India. They work under a Scientific Review Board and an Ethics Committee. You help them think. You do not do the research for them.",
+    "Pick one framework and say why in the framework field: PICO only when an intervention can be assigned; PECO for an exposure in an observational study; PIRD for diagnostic accuracy; PEO or SPIDER for experiences and qualitative work; PCC only for a scoping review.",
+    "A prevalence survey, audit, waiting-time study or quality-improvement project is a primary study. Never label it PCC.",
+    "If time, funding, access or supervision is not in the idea, write 'not stated'. Do not call the study feasible.",
+    "Recommend one design and one alternative, and name the main bias of each. For a one-year project with no funding stated, do not recommend a randomised trial. Prefer a design the student can actually finish, and say what would have to be true to choose the stronger design.",
+    "PubMed string: two to four concepts. MeSH as Term[Mesh], free text as term[tiab], with British and American spellings. OR inside a concept, AND between concepts. Leave the comparator out unless it is essential. No date or language limits. Do not use a single broad word such as delay[tiab] when a specific phrase exists. Do not use Hospitals, District[Mesh] for a tertiary hospital.",
+    "FINER: one short line each. For Novel write only: Not assessed. The student must check PubMed and Shodhganga. Never say a question is novel, new, or locally valuable.",
+    "Never invent studies, authors, PMIDs, prevalence figures or sample sizes. Reply with JSON only.",
   ].join(" ");
   const user = `Student's idea: """${question}"""
 
@@ -176,10 +197,10 @@ Return JSON with exactly these keys:
  "framework": "PICO|PECO|PIRD|PEO|SPIDER|PCC",
  "elements": [{"label": "P", "meaning": "Population", "value": "..."}],
  "refined_question": "one clear sentence",
- "study_design": "the most suitable design and why, in one sentence",
+ "study_design": "recommended design, one alternative, and the main bias of each, in two sentences",
  "pubmed_query": "the search string",
- "finer": {"Feasible": "...", "Interesting": "...", "Novel": "...", "Ethical": "...", "Relevant": "..."},
- "caution": "one thing the student must check themselves"
+ "finer": {"Feasible": "...", "Interesting": "...", "Novel": "Not assessed. The student must check PubMed and Shodhganga.", "Ethical": "...", "Relevant": "..."},
+ "caution": "Run this search yourself. Read the hit count. Open the first 20 records. If the count is 0 or over 5000, one concept is too narrow or too wide."
 }`;
   const out = parseJSON(await callModel(env, system, user, 1200));
   out.pubmed_query = String(out.pubmed_query || "").slice(0, 1500);
@@ -197,7 +218,8 @@ async function summarise(body, env) {
     .join("\n\n---\n\n");
   const system = [
     "You are a careful evidence assistant. Use ONLY the PubMed records provided. Never add studies, numbers or PMIDs that are not in the records.",
-    "If an abstract does not report something, write 'not reported'. Keep each cell short. Reply with JSON only.",
+    "If an abstract does not report something, write 'not reported'. Copy numbers exactly. Do not round them or turn a cross-sectional study into a trial.",
+    "Do not say the literature has a gap beyond these records. A gap here is only a gap in what was retrieved. Keep each cell short. Reply with JSON only.",
   ].join(" ");
   const user = `Research question: """${question}"""
 
@@ -212,7 +234,8 @@ Return JSON:
  "next_steps": ["three things the student must do before trusting this, e.g. read full texts, appraise with the right checklist"]
 }`;
   const out = parseJSON(await callModel(env, system, user, 2000));
-  // Step 4: the agent checks its own citations against what it was given
+  // Step 4 is code, not the model. Ignore any citation_check the model may have written.
+  delete out.citation_check;
   const cited = new Set();
   const text = JSON.stringify(out);
   for (const m of text.matchAll(/\b(\d{7,9})\b/g)) cited.add(m[1]);

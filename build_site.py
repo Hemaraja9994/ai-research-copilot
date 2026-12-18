@@ -45,7 +45,7 @@ def icon(name, cls="ico"):
 
 def page(fname, title, body, scripts=()):
     nav = "".join(
-        f'<a href="{h}"{" class=\"on\"" if h == fname else ""}>{E(t)}</a>' for h, t in NAV
+        '<a href="%s"%s>%s</a>' % (h, ' class="on"' if h == fname else "", E(t)) for h, t in NAV
     )
     js = "".join(f'<script src="js/{s}"></script>' for s in ("app.js", "ui.js") + tuple(scripts))
     # The first <section class="hero..."> becomes a full-width banner above the page.
@@ -98,6 +98,7 @@ def page(fname, title, body, scripts=()):
     <div>
       <h3>Pages</h3>
       <ul class="flinks">{links}</ul>
+      <p class="small">Put this address on the slides and the QR. The agent runs here: <a href="https://idea-to-impact.clinical-apps.workers.dev/">idea-to-impact.clinical-apps.workers.dev</a>. The pages.dev copy has the same pages, but the agent is switched off there.</p>
     </div>
     <div>
       <h3>Three habits</h3>
@@ -138,6 +139,104 @@ def tool_cards(items):
   <p class="warn"><b>Watch out:</b> {E(caution)}</p>
 </article>""")
     return '<div class="grid">' + "\n".join(out) + "</div>"
+
+
+
+PROGRAMMES = [
+    ("MPH", "How common is hypertension among fishermen in coastal Karnataka?", "33"),
+    ("MPH", "What drives anaemia in adolescent girls in India?", "2,011"),
+    ("MHA", "Does redesigning the discharge process cut discharge delays?", "437"),
+    ("MHA", "Why do nurses leave hospitals in India?", "5"),
+    ("Clinical Psychology", "Does an app-based CBT programme reduce anxiety in university students?", "47"),
+    ("Optometry", "Is screen time linked to myopia in school children?", "177"),
+    ("Respiratory Therapy", "Is high-flow nasal oxygen as good as non-invasive ventilation after extubation?", "250"),
+    ("Renal Dialysis Technology", "Does exercise during haemodialysis reduce fatigue?", "46"),
+    ("Medical Imaging Technology", "Can deep learning detect pneumonia on chest X-rays as well as radiologists?", "99"),
+    ("Occupational Therapy", "Does constraint-induced movement therapy improve upper-limb function after stroke?", "443"),
+    ("Cardiovascular Technology", "Can an AI-read ECG detect left ventricular systolic dysfunction?", "228"),
+    ("Anaesthesia and OT Technology", "Does video laryngoscopy improve first-pass intubation success?", "144"),
+    ("Medical Laboratory Technology", "How accurate is point-of-care HbA1c against laboratory HPLC?", "16"),
+    ("Neuroscience Technology", "How accurate is automated seizure detection on EEG?", "326"),
+]
+
+CHECKS = [
+    ("EQUATOR Network", "https://www.equator-network.org/", "Which reporting guideline: STROBE, CONSORT, STARD, PRISMA, COREQ, SQUIRE"),
+    ("Think. Check. Submit.", "https://thinkchecksubmit.org/", "Before you submit, not after a journal emails you"),
+    ("JANE", "https://jane.biosemantics.org/", "Journals that have published similar PubMed papers"),
+    ("Master Journal List", "https://mjl.clarivate.com/", "Is it really in Web of Science?"),
+    ("Scopus Sources", "https://www.scopus.com/sources", "Is it really in Scopus?"),
+    ("DOAJ", "https://doaj.org/", "Is this open-access journal listed?"),
+    ("Hijacked Journal Checker", "https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/", "A cloned site can copy a real journal's name"),
+    ("NLM Catalog", "https://www.ncbi.nlm.nih.gov/nlmcatalog", "Is it really in MEDLINE?"),
+    ("CTRI", "https://ctri.nic.in/", "Register a trial before the first participant"),
+    ("ORCID", "https://orcid.org/", "One researcher ID, free"),
+    ("Shodhganga", "https://shodhganga.inflibnet.ac.in/", "Indian theses, for the novelty check the agent will not make"),
+    ("PubMed", "https://pubmed.ncbi.nlm.nih.gov/", "The record you check every AI citation against"),
+]
+
+
+def workshop_blocks():
+    rows = "".join(
+        f"<tr><td>{E(prog)}</td><td>{E(q)}</td><td>{E(n)}</td></tr>"
+        for prog, q, n in PROGRAMMES
+    )
+    links = "".join(
+        f'<li><a href="{E(url)}" target="_blank" rel="noopener">{E(name)}</a> <span class="small">{E(why)}</span></li>'
+        for name, url, why in CHECKS
+    )
+    return f"""
+<section>
+  <h2 class="title">Your programme, your question</h2>
+  <p>These are the worked examples from the 6 January 2027 session. Type yours into the agent. The last column is a PubMed count from 10 and 18 December 2026, not a fact to cite. Counts change with the exact words. Five records on nurse turnover in India is a gap only after you open the records.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Programme</th><th>Example question</th><th>PubMed records</th></tr>
+    {rows}
+  </table></div>
+</section>
+<section class="card">
+  <h2 class="title">Checks to keep beside the AI</h2>
+  <p>The agent will not tell you a question is novel, and it will not tell you a journal is indexed. These are the sites from the talk. Open them yourself.</p>
+  <ul class="checks">{links}</ul>
+  <p>
+    <a class="btn line" href="search_log.csv" download>Search log (CSV) <span class="arr">&rarr;</span></a>
+    <a class="btn line" href="prompt_log.csv" download>Prompt log for disclosure (CSV) <span class="arr">&rarr;</span></a>
+  </p>
+  <p class="small">Fill the numbers from your own screen. An AI hit count does not go in the log. UGC-CARE was discontinued in February 2025: follow Yenepoya's current list of approved journals.</p>
+</section>
+"""
+
+
+def write_downloads():
+    open(os.path.join(PUB, "sample_dialysis_fatigue_codebook.txt"), "w", encoding="utf-8").write(
+"""Synthetic dialysis fatigue dataset — codebook
+File: sample_dialysis_fatigue.csv
+Made-up rows for teaching. No real patients. Do not add this file to a thesis.
+
+Columns
+- patient_id: a fake code (P01, P02). It is not a hospital number. Do not invent a format like this for real data.
+- age_years: age in years. P07 is 152. That is impossible. Find it before you analyse.
+- sex: F or M.
+- dialysis_vintage_months: months on haemodialysis.
+- group: Exercise or Usual care.
+- fatigue_baseline, fatigue_12wk: a score from about 0 to 52. This file does not say whether a higher score means more fatigue or less. Write that down before any test. Do not let an AI decide the direction.
+- exercise_sessions_attended: sessions in the exercise arm. Usual care is 0.
+
+Other planted limits
+- P18 has no fatigue_12wk. That is missing data, not a zero.
+- Several exercise scores go up. Whether that is an improvement depends on the scale direction, which is not in the file.
+
+What to do
+Describe the data, state the scale direction you are assuming, then re-run the test in JASP or jamovi. The AI's test is a draft.
+"""
+    )
+    open(os.path.join(PUB, "search_log.csv"), "w", encoding="utf-8").write(
+        "database,date_searched,interface,exact_search_string,filters,number_of_results,notes\n"
+        "PubMed,YYYY-MM-DD,PubMed Advanced Search,paste the exact string,none,type the count from your screen,delete this example row\n"
+    )
+    open(os.path.join(PUB, "prompt_log.csv"), "w", encoding="utf-8").write(
+        "date,tool_and_version,task,what_you_kept,what_you_checked,what_you_rejected\n"
+        "YYYY-MM-DD,name and version,for example a PubMed string,only what you verified,hit count and two PMIDs opened,any novelty claim or extra reference\n"
+    )
 
 
 def build_index():
@@ -209,10 +308,11 @@ def build_index():
     <li><b>Disclose.</b> Say which tools you used and for what, as ICMJE and your journal require. AI is never an author.</li>
     <li><b>Stay the author.</b> You must be able to explain and defend every sentence and every choice.</li>
   </ol>
-  <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Download the synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <span class="small">No real patients.</span></p>
+  <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <a class="btn line" href="sample_dialysis_fatigue_codebook.txt" download>Codebook <span class="arr">&rarr;</span></a></p>
+  <p class="small">No real patients. Read the codebook before any analysis: one age is impossible, one outcome is missing, and the file does not say whether a higher fatigue score is better or worse.</p>
 </section>
 """
-    page("index.html", "Start", body)
+    page("index.html", "Start", body + workshop_blocks())
 
 
 def build_agent():
@@ -370,6 +470,7 @@ def build_skills():
 
 def main():
     os.makedirs(PUB, exist_ok=True)
+    write_downloads()
     build_index()
     build_agent()
     build_pubmed()

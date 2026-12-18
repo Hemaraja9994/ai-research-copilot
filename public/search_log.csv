@@ -1,0 +1,2 @@
+database,date_searched,interface,exact_search_string,filters,number_of_results,notes
+PubMed,YYYY-MM-DD,PubMed Advanced Search,paste the exact string,none,type the count from your screen,delete this example row

@@ -3,7 +3,7 @@
 Hands-on website for the talk "From Idea to Impact: AI as Your Research Co-Pilot"
 (YSAHS Annual Workshop on Research Methodology, 6 January 2027).
 
-Live at https://idea-to-impact.clinical-apps.workers.dev. It runs as one Cloudflare Worker: the pages in `public/` plus a small API in `src/worker.js`.
+Live at https://idea-to-impact.clinical-apps.workers.dev. That is the address for the slides and the QR: the agent runs there. https://idea-to-impact.pages.dev serves the same pages, but the agent stays off unless that Pages project has its own `GEMINI_API_KEY`. It runs as one Cloudflare Worker: the pages in `public/` plus a small API in `src/worker.js`.
 
 | Page | What it does | Needs an AI key? |
 |---|---|---|
@@ -47,9 +47,10 @@ and the page says so.
 ## Safety built in
 
 - Workshop code (optional) keeps the AI steps for people in the hall.
-- Questions with phone numbers, long ID numbers or email addresses are refused.
+- Questions with email addresses, Aadhaar numbers, or digit runs of 10 or more (phone numbers and longer IDs) are refused. A PMID (7 or 8 digits) is allowed.
 - Questions are capped at 600 characters and at most 10 PubMed records are summarised.
-- The agent may cite only PMIDs that the PubMed search returned; any other number is flagged.
+- The plan step follows the skill-file rules: it does not call a question novel, it does not use PCC for a primary study, and it does not recommend a trial when funding and supervision are not stated.
+- The citation check is code. It compares PMIDs in the summary with the PMIDs PubMed returned. The model's own verdict is discarded.
 - Nothing is stored: no database, no logs kept by the site.
 
 ## Edit the content

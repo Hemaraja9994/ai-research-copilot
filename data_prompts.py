@@ -66,8 +66,8 @@ STAGES = [
  ]),
  ("ethics", "5. Ethics and documents", [
   ("Participant information sheet", "Any",
-   "Write a participant information sheet for [adult outpatients in a hospital waiting-time survey] in plain English at a Class 8 reading level. Include: purpose, what participation involves, time needed, risks, benefits, confidentiality, voluntary participation, right to withdraw, and contact details placeholders. Follow ICMR 2017 National Ethical Guidelines.",
-   "Have it translated properly (Bhashini can give a first draft) and approved by the Ethics Committee."),
+   "Write a participant information sheet for [adult outpatients in a hospital waiting-time survey] in plain English at a Class 8 reading level. Include: purpose, what participation involves, time needed, risks, benefits, confidentiality, voluntary participation, right to withdraw, and contact details placeholders. Follow the ICMR National Ethical Guidelines (2017) and, if any AI tool will touch the study or the text, the ICMR AI guidelines (2023). Leave investigator and Ethics Committee contacts as placeholders.",
+   "Have it translated with forward and back translation, then approved by the Ethics Committee. Bhashini is only a first draft, not a validated translation."),
   ("Ethics checklist", "Any",
    "Check my protocol summary against the ICMR National Ethical Guidelines (2017) and the ICMR guidelines on AI in biomedical research and healthcare (2023). List anything missing or unclear. Protocol: [paste, with no names or identifiers].",
    "The Ethics Committee decides, not the AI."),
@@ -94,7 +94,7 @@ STAGES = [
  ]),
  ("write", "7. Writing", [
   ("IMRaD outline", "Any",
-   "Create a detailed IMRaD outline for a paper on [study title], with the key points to make in each section and the reporting guideline items ([STROBE / CONSORT / STARD]) that each section must cover.",
+   "Create a detailed IMRaD outline for a paper on [study title], with the key points to make in each section and the reporting guideline items ([STROBE / CONSORT / STARD / PRISMA / COREQ / SQUIRE]) that each section must cover. Name the guideline and why it fits this design.",
    "Write the paper yourself from this outline."),
   ("Methods from my protocol", "Any",
    "Turn this approved protocol text into a past-tense Methods section in journal style, about [400] words, following [STROBE]. Do not add anything that is not in the protocol: [paste].",

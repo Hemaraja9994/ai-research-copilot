@@ -4,7 +4,13 @@
   var needsCode=false, agentOn=true;
   fetch('/api/status').then(readJSON).then(function(s){
     agentOn=s.agent==='on'; needsCode=!!s.needsCode;
-    if(!agentOn){document.getElementById('agent-off').hidden=false}
+    if(!agentOn){
+      var box=document.getElementById('agent-off');
+      if(location.hostname.indexOf('pages.dev')!==-1){
+        box.innerHTML='The AI steps are off on this address. The workshop agent runs at <a href="https://idea-to-impact.clinical-apps.workers.dev/agent.html">idea-to-impact.clinical-apps.workers.dev</a>. PubMed and the prompt library still work here.';
+      }
+      box.hidden=false;
+    }
     if(needsCode){codeEl.hidden=false}
   }).catch(function(e){
     agentOn=false; var box=document.getElementById('agent-off');
@@ -20,7 +26,12 @@
     return fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
       .then(readJSON).then(function(d){if(d.error)throw new Error(d.error);return d});
   }
-  function looksPersonal(t){return /\d{8,}/.test(t)||/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)}
+  function looksPersonal(t){
+    if(/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)) return true;
+    if(/\b\d{4}\s+\d{4}\s+\d{4}\b/.test(t)) return true;
+    var stripped=t.replace(/\bpmid\s*:?\s*\d{7,8}\b/gi,' ');
+    return /\d{10,}/.test(stripped.replace(/\s/g,''));
+  }
 
   run.addEventListener('click',function(){
     var question=q.value.trim();

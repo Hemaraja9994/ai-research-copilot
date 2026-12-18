@@ -78,7 +78,7 @@ RESEARCH = [
      "A visual citation map of how papers connect, grown from one seed paper; alerts for new ones",
      "Seed it with the DOI of your key paper and keep a map of your dissertation topic.",
      "The free plan keeps 2 maps of about 100 papers, with monthly alerts. Report extra papers as citation chasing."),
-    ("Gemini Notebook (formerly NotebookLM)", "Google, USA", "https://notebook.google", "Free and paid",
+    ("Gemini Notebook (formerly NotebookLM)", "Google, USA", "https://notebooklm.google.com", "Free and paid",
      "Answers only from the sources you add; audio overviews",
      "Add your ten included papers and ask what outcomes each measured.",
      "Copy-protected PDFs cannot be added. Answers are only as good as your sources."),

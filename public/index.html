@@ -80,7 +80,27 @@
     <li><b>Disclose.</b> Say which tools you used and for what, as ICMJE and your journal require. AI is never an author.</li>
     <li><b>Stay the author.</b> You must be able to explain and defend every sentence and every choice.</li>
   </ol>
-  <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Download the synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <span class="small">No real patients.</span></p>
+  <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <a class="btn line" href="sample_dialysis_fatigue_codebook.txt" download>Codebook <span class="arr">&rarr;</span></a></p>
+  <p class="small">No real patients. Read the codebook before any analysis: one age is impossible, one outcome is missing, and the file does not say whether a higher fatigue score is better or worse.</p>
+</section>
+
+<section>
+  <h2 class="title">Your programme, your question</h2>
+  <p>These are the worked examples from the 6 January 2027 session. Type yours into the agent. The last column is a PubMed count from 10 and 18 December 2026, not a fact to cite. Counts change with the exact words. Five records on nurse turnover in India is a gap only after you open the records.</p>
+  <div class="tablewrap"><table>
+    <tr><th>Programme</th><th>Example question</th><th>PubMed records</th></tr>
+    <tr><td>MPH</td><td>How common is hypertension among fishermen in coastal Karnataka?</td><td>33</td></tr><tr><td>MPH</td><td>What drives anaemia in adolescent girls in India?</td><td>2,011</td></tr><tr><td>MHA</td><td>Does redesigning the discharge process cut discharge delays?</td><td>437</td></tr><tr><td>MHA</td><td>Why do nurses leave hospitals in India?</td><td>5</td></tr><tr><td>Clinical Psychology</td><td>Does an app-based CBT programme reduce anxiety in university students?</td><td>47</td></tr><tr><td>Optometry</td><td>Is screen time linked to myopia in school children?</td><td>177</td></tr><tr><td>Respiratory Therapy</td><td>Is high-flow nasal oxygen as good as non-invasive ventilation after extubation?</td><td>250</td></tr><tr><td>Renal Dialysis Technology</td><td>Does exercise during haemodialysis reduce fatigue?</td><td>46</td></tr><tr><td>Medical Imaging Technology</td><td>Can deep learning detect pneumonia on chest X-rays as well as radiologists?</td><td>99</td></tr><tr><td>Occupational Therapy</td><td>Does constraint-induced movement therapy improve upper-limb function after stroke?</td><td>443</td></tr><tr><td>Cardiovascular Technology</td><td>Can an AI-read ECG detect left ventricular systolic dysfunction?</td><td>228</td></tr><tr><td>Anaesthesia and OT Technology</td><td>Does video laryngoscopy improve first-pass intubation success?</td><td>144</td></tr><tr><td>Medical Laboratory Technology</td><td>How accurate is point-of-care HbA1c against laboratory HPLC?</td><td>16</td></tr><tr><td>Neuroscience Technology</td><td>How accurate is automated seizure detection on EEG?</td><td>326</td></tr>
+  </table></div>
+</section>
+<section class="card">
+  <h2 class="title">Checks to keep beside the AI</h2>
+  <p>The agent will not tell you a question is novel, and it will not tell you a journal is indexed. These are the sites from the talk. Open them yourself.</p>
+  <ul class="checks"><li><a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network</a> <span class="small">Which reporting guideline: STROBE, CONSORT, STARD, PRISMA, COREQ, SQUIRE</span></li><li><a href="https://thinkchecksubmit.org/" target="_blank" rel="noopener">Think. Check. Submit.</a> <span class="small">Before you submit, not after a journal emails you</span></li><li><a href="https://jane.biosemantics.org/" target="_blank" rel="noopener">JANE</a> <span class="small">Journals that have published similar PubMed papers</span></li><li><a href="https://mjl.clarivate.com/" target="_blank" rel="noopener">Master Journal List</a> <span class="small">Is it really in Web of Science?</span></li><li><a href="https://www.scopus.com/sources" target="_blank" rel="noopener">Scopus Sources</a> <span class="small">Is it really in Scopus?</span></li><li><a href="https://doaj.org/" target="_blank" rel="noopener">DOAJ</a> <span class="small">Is this open-access journal listed?</span></li><li><a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/" target="_blank" rel="noopener">Hijacked Journal Checker</a> <span class="small">A cloned site can copy a real journal&#x27;s name</span></li><li><a href="https://www.ncbi.nlm.nih.gov/nlmcatalog" target="_blank" rel="noopener">NLM Catalog</a> <span class="small">Is it really in MEDLINE?</span></li><li><a href="https://ctri.nic.in/" target="_blank" rel="noopener">CTRI</a> <span class="small">Register a trial before the first participant</span></li><li><a href="https://orcid.org/" target="_blank" rel="noopener">ORCID</a> <span class="small">One researcher ID, free</span></li><li><a href="https://shodhganga.inflibnet.ac.in/" target="_blank" rel="noopener">Shodhganga</a> <span class="small">Indian theses, for the novelty check the agent will not make</span></li><li><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener">PubMed</a> <span class="small">The record you check every AI citation against</span></li></ul>
+  <p>
+    <a class="btn line" href="search_log.csv" download>Search log (CSV) <span class="arr">&rarr;</span></a>
+    <a class="btn line" href="prompt_log.csv" download>Prompt log for disclosure (CSV) <span class="arr">&rarr;</span></a>
+  </p>
+  <p class="small">Fill the numbers from your own screen. An AI hit count does not go in the log. UGC-CARE was discontinued in February 2025: follow Yenepoya's current list of approved journals.</p>
 </section>
 
 </main>
@@ -96,6 +116,7 @@
     <div>
       <h3>Pages</h3>
       <ul class="flinks"><li><a href="index.html">Start</a></li><li><a href="agent.html">AI agent</a></li><li><a href="pubmed.html">PubMed</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="platforms.html">Platforms</a></li><li><a href="addons.html">Add-ons</a></li><li><a href="skills.html">Skill files</a></li></ul>
+      <p class="small">Put this address on the slides and the QR. The agent runs here: <a href="https://idea-to-impact.clinical-apps.workers.dev/">idea-to-impact.clinical-apps.workers.dev</a>. The pages.dev copy has the same pages, but the agent is switched off there.</p>
     </div>
     <div>
       <h3>Three habits</h3>

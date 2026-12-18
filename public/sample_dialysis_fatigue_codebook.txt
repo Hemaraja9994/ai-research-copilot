@@ -1,0 +1,19 @@
+Synthetic dialysis fatigue dataset — codebook
+File: sample_dialysis_fatigue.csv
+Made-up rows for teaching. No real patients. Do not add this file to a thesis.
+
+Columns
+- patient_id: a fake code (P01, P02). It is not a hospital number. Do not invent a format like this for real data.
+- age_years: age in years. P07 is 152. That is impossible. Find it before you analyse.
+- sex: F or M.
+- dialysis_vintage_months: months on haemodialysis.
+- group: Exercise or Usual care.
+- fatigue_baseline, fatigue_12wk: a score from about 0 to 52. This file does not say whether a higher score means more fatigue or less. Write that down before any test. Do not let an AI decide the direction.
+- exercise_sessions_attended: sessions in the exercise arm. Usual care is 0.
+
+Other planted limits
+- P18 has no fatigue_12wk. That is missing data, not a zero.
+- Several exercise scores go up. Whether that is an improvement depends on the scale direction, which is not in the file.
+
+What to do
+Describe the data, state the scale direction you are assuming, then re-run the test in JASP or jamovi. The AI's test is a draft.
