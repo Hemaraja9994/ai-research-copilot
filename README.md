@@ -10,10 +10,11 @@ Live at https://idea-to-impact.pages.dev (the address on the slides and the QR).
 | Start | Three quick exercises, the programme questions and the rules for using AI | No |
 | AI agent | Plan a question, search PubMed, summarise only what was found, check its own citations | Yes |
 | PubMed | Live PubMed search with titles, abstracts and PMIDs | No |
-| Prompts | 35 prompts across 9 research stages, with Copy and Open-in buttons | No |
+| Prompts | 39 prompts across 9 research stages (role, context, task, output, rules), with Copy and Open-in buttons | No |
 | Platforms | International assistants, research tools and Indian platforms | No |
 | Add-ons | Browser, Word and reference-manager add-ons | No |
 | Skill files | 8 SKILL.md files to download for Claude, ChatGPT or Gemini | No |
+| Connect | MCP connectors, chat-with-your-papers (RAG) tools and published skill files, links checked 18 Dec 2026 | No |
 
 ## Deploy without a terminal (Cloudflare dashboard)
 

@@ -4,7 +4,8 @@ Run: python3 build_site.py
 import html, json, os, re, shutil, zipfile
 from urllib.parse import quote
 from data_platforms import GENERAL, RESEARCH, INDIAN, NOTE_INDIAN, ADDONS
-from data_prompts import STAGES
+from data_prompts import STAGES, COUNT as PROMPT_COUNT, render as render_prompt
+import data_connect as CX
 import card_data as CARD
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -20,6 +21,7 @@ NAV = [
     ("platforms.html", "Platforms"),
     ("addons.html", "Add-ons"),
     ("skills.html", "Skill files"),
+    ("connect.html", "Connect"),
 ]
 
 
@@ -255,10 +257,11 @@ def build_index():
     tiles = [
         ("agent.html", "agent", "Research agent", "Plans your question, searches PubMed live and checks its own citations."),
         ("pubmed.html", "search", "Live PubMed", "Paste a search string and see real records with their PMIDs."),
-        ("prompts.html", "prompt", "Prompt library", "35 prompts for nine stages of research, ready to copy."),
+        ("prompts.html", "prompt", "Prompt library", f"{PROMPT_COUNT} prompts for nine stages of research, each with a role, blanks, format and rules."),
         ("platforms.html", "globe", "AI platforms", "International assistants, research tools and Indian platforms."),
         ("addons.html", "plug", "Add-ons", "AI and references inside your browser, Word and Google Docs."),
         ("skills.html", "file", "Skill files", "SKILL.md files so the AI follows research rules every time."),
+        ("connect.html", "link", "Connect your AI", "Connectors (MCP), chat with your own papers (RAG) and published skill files."),
     ]
     tile_html = "".join(
         f'<a class="tile reveal" href="{h}">{icon(ic)}<h3>{E(t)}</h3><p>{E(d)}</p><span class="more">Open <span class="arr">&rarr;</span></span></a>'
@@ -389,23 +392,41 @@ def build_prompts():
     n = 0
     for sid, title, items in STAGES:
         cards = []
-        for (t, stream, prompt, check) in items:
+        for p in items:
             n += 1
-            cards.append(f"""<article class="card prompt" id="p{n}" data-text="{E((t+' '+stream+' '+prompt).lower())}">
-  <div class="tool-head"><h3>{E(t)}</h3><span class="tag">{E(stream)}</span></div>
-  <pre class="ptext">{E(prompt)}</pre>
-  <div class="row actions"><button class="btn copy">Copy</button><a class="btn open" data-to="chatgpt">ChatGPT</a><a class="btn open" data-to="claude">Claude</a><a class="btn open" data-to="perplexity">Perplexity</a><button class="btn" data-export="#p{n}" data-mode="print" data-title="Prompt: {E(t)}">PDF</button><button class="btn" data-export="#p{n}" data-mode="word" data-title="Prompt: {E(t)}">Word</button></div>
-  <p class="warn"><b>Your check:</b> {E(check)}</p>
+            text = render_prompt(p)
+            tags = f'<span class="tag">{E(p["stream"])}</span>'
+            if "india" in p["flags"]:
+                tags += '<span class="tag in">India</span>'
+            privacy = ('<p class="nopaste"><b>Never paste:</b> names, hospital or IP numbers, phone numbers, addresses, photos or exact dates of birth. Use synthetic or de-identified text only.</p>'
+                       if "data" in p["flags"] else "")
+            cards.append(f"""<article class="card prompt" id="p{n}" data-text="{E((p['title']+' '+p['stream']+' '+p['flags']+' '+text).lower())}">
+  <div class="tool-head"><h3>{E(p['title'])}</h3><span class="tags">{tags}</span></div>
+  <pre class="ptext">{E(text)}</pre>
+  {privacy}
+  <div class="row actions"><button class="btn copy">Copy</button><a class="btn open" data-to="chatgpt">ChatGPT</a><a class="btn open" data-to="claude">Claude</a><a class="btn open" data-to="perplexity">Perplexity</a><button class="btn" data-export="#p{n}" data-mode="print" data-title="Prompt: {E(p['title'])}">PDF</button><button class="btn" data-export="#p{n}" data-mode="word" data-title="Prompt: {E(p['title'])}">Word</button></div>
+  <p class="warn"><b>Your check:</b> {E(p['check'])}</p>
 </article>""")
         parts.append(f'<section id="{sid}"><h2 class="title">{E(title)}</h2><div class="grid">{"".join(cards)}</div></section>')
     body = f"""
 <section class="hero small">
   <h1>Prompt library</h1>
-  <p class="lead">{n} prompts for every stage of research. Replace the parts in [square brackets] with your own topic. A good prompt gives a role, context, the task, the format you want, and limits.</p>
-  <input id="filter" type="search" placeholder="Filter prompts, e.g. sample size, MPH, consent">
+  <p class="lead">{n} prompts for every stage of research. Each one has the same five parts, so you learn one pattern and use it anywhere.</p>
+  <input id="filter" type="search" placeholder="Filter prompts, e.g. sample size, MPH, India, consent">
   <p class="small toc">{toc}</p>
   <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Print all prompts →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Save all as Word →</button><a class="btn yellow" href="card.html">One-page prompt card →</a></div>
   <p class="small">Saves the prompts shown. Type in the filter first to save only some.</p>
+</section>
+<section class="card anatomy">
+  <h2 class="title">The five parts of a good research prompt</h2>
+  <div class="grid five">
+    <div><b>ROLE</b><p>Who the AI should act as: tutor, librarian, statistician, ethics member, editor.</p></div>
+    <div><b>CONTEXT</b><p>Your facts, in [square brackets]: topic, setting, time, funding, access.</p></div>
+    <div><b>TASK</b><p>One clear job, with a verb: draft, compare, check, translate.</p></div>
+    <div><b>OUTPUT</b><p>The shape you want back: a table, five bullets, one sentence.</p></div>
+    <div><b>RULES</b><p>The limits: use only what I paste, no invented references, say when unsure.</p></div>
+  </div>
+  <p class="small">Every prompt ends the same way: the AI asks you up to three questions first, and finishes with a list of what you must verify yourself. Prompts marked <span class="tag in">India</span> follow ICMR, CTRI or Indian languages.</p>
 </section>
 {''.join(parts)}
 """
@@ -416,7 +437,7 @@ def build_platforms():
     body = f"""
 <section class="hero small">
   <h1>AI platforms</h1>
-  <p class="lead">General assistants, research tools and Indian platforms, each with one research example. {E(CHECKED)}</p>
+  <p class="lead">General assistants, research tools and Indian platforms, each with one research example. Links checked on 18 Dec 2026.</p>
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
   <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Print the list →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Save list as Word →</button></div>
   <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
@@ -490,6 +511,73 @@ def build_skills():
     page("skills.html", "Skill files", body)
 
 
+def build_connect():
+    def cards(items):
+        out = []
+        for name, maker, url, cost, what, try_it, note in items:
+            out.append(f"""<article class="card tool" data-text="{E((name+' '+maker+' '+what).lower())}">
+  <div class="tool-head"><h3><a href="{E(url)}" target="_blank" rel="noopener">{E(name)}</a></h3><span class="tag">{E(cost)}</span></div>
+  <p class="maker">{E(maker)}</p>
+  <p>{E(what)}</p>
+  <p><b>Try:</b> {E(try_it)}</p>
+  <p class="warn"><b>Note:</b> {E(note)}</p>
+</article>""")
+        return '<div class="grid">' + "".join(out) + "</div>"
+
+    rag = []
+    for name, maker, url, cost, what, try_it in CX.RAG:
+        rag.append(f"""<article class="card tool" data-text="{E((name+' '+maker+' '+what).lower())}">
+  <div class="tool-head"><h3><a href="{E(url)}" target="_blank" rel="noopener">{E(name)}</a></h3><span class="tag">{E(cost)}</span></div>
+  <p class="maker">{E(maker)}</p>
+  <p>{E(what)}</p>
+  <p><b>Try:</b> {E(try_it)}</p>
+</article>""")
+    skills = []
+    for name, maker, url, what, note in CX.SKILLS:
+        ext = "" if url.endswith(".html") else ' target="_blank" rel="noopener"'
+        skills.append(f"""<article class="card tool">
+  <div class="tool-head"><h3><a href="{E(url)}"{ext}>{E(name)}</a></h3></div>
+  <p class="maker">{E(maker)}</p>
+  <p>{E(what)}</p>
+  <p class="warn"><b>Note:</b> {E(note)}</p>
+</article>""")
+    how = "".join(f"<li><b>{E(a)}:</b> {E(b)}</li>" for a, b in CX.MCP_HOW)
+    safety = "".join(f"<li>{E(x)}</li>" for x in CX.SAFETY)
+    body = f"""
+<section class="hero small">
+  <h1>Connect your AI to research tools</h1>
+  <p class="lead">Three ways to move an AI from answering from memory to working from real sources: connectors (MCP), chat with your own papers (RAG), and skill files. Links checked on 18 Dec 2026.</p>
+  <input id="filter" type="search" placeholder="Filter, e.g. PubMed, Zotero, free, offline">
+  <p class="small toc"><a href="#mcp">Connectors (MCP)</a> · <a href="#rag">Chat with your papers (RAG)</a> · <a href="#skillfiles">Skill files</a> · <a href="#safe">Use them safely</a></p>
+  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Connect your AI to research tools" data-lead="#filter" data-lead-label="Filter">Print this page →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Connect your AI to research tools" data-lead="#filter" data-lead-label="Filter">Save as Word →</button></div>
+</section>
+<section id="mcp">
+  <h2 class="title">1. Connectors (MCP)</h2>
+  <p class="card">{E(CX.MCP_INTRO)}</p>
+  <h3 class="sub">Official connectors in the Claude directory</h3>
+  {cards(CX.MCP_OFFICIAL)}
+  <h3 class="sub">Community connector, for confident users</h3>
+  {cards(CX.MCP_COMMUNITY)}
+  <div class="card"><h3>How to add one</h3><ul>{how}</ul></div>
+</section>
+<section id="rag">
+  <h2 class="title">2. Chat with your own papers (RAG)</h2>
+  <p class="card">{E(CX.RAG_INTRO)}</p>
+  <div class="grid">{''.join(rag)}</div>
+</section>
+<section id="skillfiles">
+  <h2 class="title">3. Published skill files</h2>
+  <p class="card">{E(CX.SKILLS_INTRO)}</p>
+  <div class="grid">{''.join(skills)}</div>
+</section>
+<section id="safe">
+  <h2 class="title">Use them safely</h2>
+  <div class="card warn-box"><ul>{safety}</ul></div>
+</section>
+"""
+    page("connect.html", "Connect", body, ("export.js",))
+
+
 def build_card():
     habits = "".join(f"<li><b>{E(h)}.</b> {E(t)}</li>" for h, t in CARD.HABITS)
     prompts = "".join(f'<div class="cp"><b>{E(st)}</b><p>{E(t)}</p></div>' for st, t in CARD.PROMPTS)
@@ -517,6 +605,7 @@ def main():
     build_platforms()
     build_addons()
     build_skills()
+    build_connect()
     print("built", sorted(os.listdir(PUB)))
 
 

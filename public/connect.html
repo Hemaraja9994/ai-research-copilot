@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect | From Idea to Impact</title>
+<meta name="description" content="Hands-on AI tools, a research agent, prompts and skill files for faculty and students doing research.">
+<meta name="theme-color" content="#12284a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="inner">
+<div class="strip"><div class="wrap">
+  <span><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg> AI research co-pilot for faculty and students</span>
+  <span class="strip-r"><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg> Free to use &middot; no sign-up</span>
+</div></div>
+<header class="top" id="top">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="index.html"><span class="mark"><svg class="mico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></span><span class="bname">Idea to Impact<small>AI research co-pilot</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a><a href="connect.html" class="on">Connect</a></nav>
+    <a class="btn yellow navcta" href="agent.html">Try the agent <span class="arr">&rarr;</span></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div></div>
+</header>
+<div class="banner"><div class="wrap"><section class="hero small">
+  <h1>Connect your AI to research tools</h1>
+  <p class="lead">Three ways to move an AI from answering from memory to working from real sources: connectors (MCP), chat with your own papers (RAG), and skill files. Links checked on 18 Dec 2026.</p>
+  <input id="filter" type="search" placeholder="Filter, e.g. PubMed, Zotero, free, offline">
+  <p class="small toc"><a href="#mcp">Connectors (MCP)</a> · <a href="#rag">Chat with your papers (RAG)</a> · <a href="#skillfiles">Skill files</a> · <a href="#safe">Use them safely</a></p>
+  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Connect your AI to research tools" data-lead="#filter" data-lead-label="Filter">Print this page →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Connect your AI to research tools" data-lead="#filter" data-lead-label="Filter">Save as Word →</button></div>
+</section></div></div>
+<main class="wrap">
+
+<section id="mcp">
+  <h2 class="title">1. Connectors (MCP)</h2>
+  <p class="card">MCP (Model Context Protocol) is an open standard that lets an AI app connect to outside tools and data. The official site compares it to a USB-C port for AI. A connector built on MCP lets the AI search a database itself and show you the records, instead of answering from memory.</p>
+  <h3 class="sub">Official connectors in the Claude directory</h3>
+  <div class="grid"><article class="card tool" data-text="pubmed connector anthropic (verified) searches pubmed, reads abstracts and metadata, gets pubmed central full text where it exists, and finds related articles.">
+  <div class="tool-head"><h3><a href="https://claude.com/connectors/pubmed" target="_blank" rel="noopener">PubMed connector</a></h3><span class="tag">Free for all Claude users, no sign-in</span></div>
+  <p class="maker">Anthropic (verified)</p>
+  <p>Searches PubMed, reads abstracts and metadata, gets PubMed Central full text where it exists, and finds related articles.</p>
+  <p><b>Try:</b> Turn it on, then ask: &quot;Search PubMed for randomised trials of intradialytic exercise and fatigue since 2015. List PMID, design and sample size.&quot;</p>
+  <p class="warn"><b>Note:</b> Open every PMID yourself before you cite it.</p>
+</article><article class="card tool" data-text="clinical trials connector anthropic (verified) searches clinicaltrials.gov (the us nih registry): trial details, eligibility, endpoints, sponsors.">
+  <div class="tool-head"><h3><a href="https://claude.com/connectors/clinical-trials" target="_blank" rel="noopener">Clinical Trials connector</a></h3><span class="tag">No sign-in</span></div>
+  <p class="maker">Anthropic (verified)</p>
+  <p>Searches ClinicalTrials.gov (the US NIH registry): trial details, eligibility, endpoints, sponsors.</p>
+  <p><b>Try:</b> &quot;Find completed trials of video laryngoscopy versus direct laryngoscopy and list their primary outcomes.&quot;</p>
+  <p class="warn"><b>Note:</b> Indian trials are registered on CTRI, which this connector does not cover. Search ctri.nic.in yourself.</p>
+</article><article class="card tool" data-text="biorxiv and medrxiv connector anthropic (verified) searches preprints in biology and medicine posted before peer review.">
+  <div class="tool-head"><h3><a href="https://claude.com/connectors/biorxiv" target="_blank" rel="noopener">bioRxiv and medRxiv connector</a></h3><span class="tag">No sign-in</span></div>
+  <p class="maker">Anthropic (verified)</p>
+  <p>Searches preprints in biology and medicine posted before peer review.</p>
+  <p><b>Try:</b> &quot;Find medRxiv preprints from 2026 on AI-read ECG for left ventricular dysfunction.&quot;</p>
+  <p class="warn"><b>Note:</b> Preprints are not peer reviewed. Say so whenever you cite one.</p>
+</article><article class="card tool" data-text="consensus connector consensus (verified listing) answers a research question from over 400 million papers drawn from semantic scholar, openalex and pubmed, with filters for year and study design.">
+  <div class="tool-head"><h3><a href="https://claude.com/connectors/consensus" target="_blank" rel="noopener">Consensus connector</a></h3><span class="tag">Needs a Consensus sign-in; free and paid plans</span></div>
+  <p class="maker">Consensus (verified listing)</p>
+  <p>Answers a research question from over 400 million papers drawn from Semantic Scholar, OpenAlex and PubMed, with filters for year and study design.</p>
+  <p><b>Try:</b> &quot;Does high-flow nasal oxygen after extubation reduce reintubation compared with non-invasive ventilation? Show only RCTs and meta-analyses.&quot;</p>
+  <p class="warn"><b>Note:</b> This is also the easiest way to reach Semantic Scholar&#x27;s papers inside Claude; there is no official Semantic Scholar connector.</p>
+</article><article class="card tool" data-text="scholar gateway connector john wiley &amp; sons (verified) searches full text of wiley journals and returns citations with doi links.">
+  <div class="tool-head"><h3><a href="https://claude.com/connectors/scholar-gateway" target="_blank" rel="noopener">Scholar Gateway connector</a></h3><span class="tag">Needs a sign-in; check Wiley&#x27;s terms</span></div>
+  <p class="maker">John Wiley &amp; Sons (verified)</p>
+  <p>Searches full text of Wiley journals and returns citations with DOI links.</p>
+  <p><b>Try:</b> &quot;What do Wiley nursing journals report on turnover intention among Indian nurses?&quot;</p>
+  <p class="warn"><b>Note:</b> Covers one publisher only, so it is never a complete search.</p>
+</article></div>
+  <h3 class="sub">Community connector, for confident users</h3>
+  <div class="grid"><article class="card tool" data-text="zotero mcp community project (mit licence) lets claude desktop, chatgpt and other mcp apps search your own zotero library, read your pdfs and annotations, and search by meaning.">
+  <div class="tool-head"><h3><a href="https://github.com/54yyyu/zotero-mcp" target="_blank" rel="noopener">Zotero MCP</a></h3><span class="tag">Free; needs Zotero and some setup on your computer</span></div>
+  <p class="maker">Community project (MIT licence)</p>
+  <p>Lets Claude Desktop, ChatGPT and other MCP apps search your own Zotero library, read your PDFs and annotations, and search by meaning.</p>
+  <p><b>Try:</b> &quot;From my Zotero collection &#x27;Dialysis fatigue&#x27;, list the papers that used FACIT-Fatigue and their sample sizes.&quot;</p>
+  <p class="warn"><b>Note:</b> Community code, not an official Zotero product. Install only if you are comfortable with a terminal, and keep patient files out of the library.</p>
+</article></div>
+  <div class="card"><h3>How to add one</h3><ul><li><b>Claude (web, desktop or phone):</b> Settings, then Connectors, then Browse connectors. Pick PubMed and press Connect. Then turn it on for a chat from the tools menu under the message box.</li><li><b>Claude Desktop with a local server:</b> For community servers such as Zotero MCP: follow the project&#x27;s own install guide, then restart Claude Desktop.</li><li><b>ChatGPT and others:</b> Several other AI apps now accept MCP connectors too. Look for Connectors or MCP in that app&#x27;s settings; names and plans change often.</li></ul></div>
+</section>
+<section id="rag">
+  <h2 class="title">2. Chat with your own papers (RAG)</h2>
+  <p class="card">RAG (retrieval-augmented generation) means the AI first retrieves passages from documents you give it and then answers from those passages, with a pointer to where each answer came from. For students this is &quot;chat with your own papers&quot;. It cuts invented facts, but it can still misread a passage, so you open the cited page every time.</p>
+  <div class="grid"><article class="card tool" data-text="gemini notebook (formerly notebooklm) google upload pdfs, links or notes and ask questions. every answer has numbered citations that open the exact passage.">
+  <div class="tool-head"><h3><a href="https://notebooklm.google.com" target="_blank" rel="noopener">Gemini Notebook (formerly NotebookLM)</a></h3><span class="tag">Free tier: 100 notebooks, 50 sources each</span></div>
+  <p class="maker">Google</p>
+  <p>Upload PDFs, links or notes and ask questions. Every answer has numbered citations that open the exact passage.</p>
+  <p><b>Try:</b> Upload 10 open-access papers on your topic and ask: &quot;Which of these used a validated fatigue scale, and which scale?&quot;</p>
+</article><article class="card tool" data-text="claude projects or chatgpt projects anthropic / openai add your papers and a skill file to a project, and every chat in it reads them first.">
+  <div class="tool-head"><h3><a href="https://claude.ai" target="_blank" rel="noopener">Claude Projects or ChatGPT Projects</a></h3><span class="tag">Free with limits; more on paid plans</span></div>
+  <p class="maker">Anthropic / OpenAI</p>
+  <p>Add your papers and a skill file to a Project, and every chat in it reads them first.</p>
+  <p><b>Try:</b> Add your 5 key papers and the evidence-table skill, then ask for an evidence table with PMIDs.</p>
+</article><article class="card tool" data-text="elicit elicit finds papers and extracts set columns (population, design, outcome) into a table you can export.">
+  <div class="tool-head"><h3><a href="https://elicit.com" target="_blank" rel="noopener">Elicit</a></h3><span class="tag">Free and paid</span></div>
+  <p class="maker">Elicit</p>
+  <p>Finds papers and extracts set columns (population, design, outcome) into a table you can export.</p>
+  <p><b>Try:</b> Ask your question, then add columns for sample size and outcome measure.</p>
+</article><article class="card tool" data-text="scispace scispace chat with a single pdf, explain a confusing paragraph or table, and run a literature search.">
+  <div class="tool-head"><h3><a href="https://scispace.com" target="_blank" rel="noopener">SciSpace</a></h3><span class="tag">Free and paid</span></div>
+  <p class="maker">SciSpace</p>
+  <p>Chat with a single PDF, explain a confusing paragraph or table, and run a literature search.</p>
+  <p><b>Try:</b> Open a statistics-heavy paper and ask it to explain the main table line by line.</p>
+</article><article class="card tool" data-text="zotero with zotero mcp zotero plus a community connector your own reference library becomes searchable by meaning from an ai app (see the mcp section above).">
+  <div class="tool-head"><h3><a href="https://www.zotero.org" target="_blank" rel="noopener">Zotero with Zotero MCP</a></h3><span class="tag">Free</span></div>
+  <p class="maker">Zotero plus a community connector</p>
+  <p>Your own reference library becomes searchable by meaning from an AI app (see the MCP section above).</p>
+  <p><b>Try:</b> Best for faculty who already keep everything in Zotero.</p>
+</article><article class="card tool" data-text="anythingllm desktop mintplex labs (open source, mit) runs on your own computer, with a built-in local model, so documents can stay on your machine.">
+  <div class="tool-head"><h3><a href="https://anythingllm.com" target="_blank" rel="noopener">AnythingLLM Desktop</a></h3><span class="tag">Free desktop app for Windows, Mac and Linux</span></div>
+  <p class="maker">Mintplex Labs (open source, MIT)</p>
+  <p>Runs on your own computer, with a built-in local model, so documents can stay on your machine.</p>
+  <p><b>Try:</b> A safer place to experiment with unpublished drafts. Check its settings: a cloud model sends text out.</p>
+</article></div>
+</section>
+<section id="skillfiles">
+  <h2 class="title">3. Published skill files</h2>
+  <p class="card">A skill is a folder with a SKILL.md file: written instructions, and sometimes scripts, that the AI loads when a task needs them. Skills follow an open standard, so the same file works in Claude, and as plain instructions in ChatGPT or Gemini.</p>
+  <div class="grid"><article class="card tool">
+  <div class="tool-head"><h3><a href="https://github.com/anthropics/skills" target="_blank" rel="noopener">Anthropic&#x27;s public skills repository</a></h3></div>
+  <p class="maker">Anthropic</p>
+  <p>Example skills, the Agent Skills specification and a template, including the Word, PDF, PowerPoint and Excel skills that Claude uses. A good model of how to write your own.</p>
+  <p class="warn"><b>Note:</b> Apache 2.0 for most skills; the README says they are for demonstration and learning, so test before relying on them.</p>
+</article><article class="card tool">
+  <div class="tool-head"><h3><a href="https://agentskills.io" target="_blank" rel="noopener">Agent Skills standard</a></h3></div>
+  <p class="maker">Open standard</p>
+  <p>The format that SKILL.md files follow, so one skill works across AI apps.</p>
+  <p class="warn"><b>Note:</b> Read this before you write a department skill.</p>
+</article><article class="card tool">
+  <div class="tool-head"><h3><a href="https://github.com/k-dense-ai/scientific-agent-skills" target="_blank" rel="noopener">Scientific Agent Skills (formerly Claude Scientific Skills)</a></h3></div>
+  <p class="maker">K-Dense AI (MIT licence)</p>
+  <p>A large community collection: literature review, paper lookup, scientific writing, peer review, statistical analysis, power and experimental design, plus many lab and database skills.</p>
+  <p class="warn"><b>Note:</b> Built mainly for coding agents such as Claude Code. Read a skill before you install it, and borrow only what suits a postgraduate.</p>
+</article><article class="card tool">
+  <div class="tool-head"><h3><a href="skills.html">Your eight research skills on this site</a></h3></div>
+  <p class="maker">This workshop</p>
+  <p>Research question builder, PubMed search strategist, evidence table and appraisal, study design and sample size, research ethics checker, statistics test chooser, IMRaD manuscript writer, journal selection.</p>
+  <p class="warn"><b>Note:</b> Written for Indian postgraduates and checked against ICMR, CTRI and EQUATOR. Download them free.</p>
+</article></div>
+</section>
+<section id="safe">
+  <h2 class="title">Use them safely</h2>
+  <div class="card warn-box"><ul><li>Add only connectors from the official directory or from a maker you can name.</li><li>A connector can read what you give it access to. Never connect a folder or library that holds patient data.</li><li>Read a skill file before you install it: it is instructions that the AI will follow.</li><li>Connectors and skills do not make an answer true. Open the record, the PDF page or the PMID yourself.</li><li>Write down the tool, the date and what it did in your prompt log, for your Methods and your AI disclosure.</li></ul></div>
+</section>
+
+</main>
+<section class="ctaband">
+  <div class="wrap">
+    <div class="cta-ico"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></div>
+    <h2>Bring a research question.<br>Leave with a plan you can check.</h2>
+    <a class="btn yellow" href="agent.html">Run the research agent <span class="arr">&rarr;</span></a>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h3>Pages</h3>
+      <ul class="flinks"><li><a href="index.html">Start</a></li><li><a href="agent.html">AI agent</a></li><li><a href="pubmed.html">PubMed</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="platforms.html">Platforms</a></li><li><a href="addons.html">Add-ons</a></li><li><a href="skills.html">Skill files</a></li><li><a href="connect.html">Connect</a></li></ul>
+    </div>
+    <div>
+      <h3>Three habits</h3>
+      <ul class="habits">
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg><span><b>Verify</b> every reference and number.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l15 6v11c0 9-6 16-15 19C15 39 9 32 9 23V12z"/><path d="M18 24h12"/></svg><span><b>De-identify:</b> never enter patient or personal data.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l12-4"/></svg><span><b>Disclose</b> how you used AI.</span></li>
+      </ul>
+    </div>
+    <div id="contact">
+      <h3>Technical help</h3>
+      <p><strong>Mr. Hemaraja Nayaka S</strong><br>Associate Professor &middot; MSc (SLP), Dip. in HA &amp; ET (AIISH), PGDBEME<br>Dept. of Audiology &amp; Speech-Language Pathology, Yenepoya Medical College Hospital, Mangaluru</p>
+      <ul class="habits contact">
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h7l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v7a4 4 0 0 1-4 4C21 38 10 27 10 11a4 4 0 0 1 4-4z"/></svg><span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="34" height="26" rx="4"/><circle cx="18" cy="22" r="4"/><path d="M12 31c1-4 11-4 12 0M28 20h8M28 26h6"/></svg><span>RCI: A30294 &middot; ISHA: L-13072161</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 28l8-8M18 22l-5 5a6 6 0 0 0 8 8l5-5M30 26l5-5a6 6 0 0 0-8-8l-5 5"/></svg><span><a href="https://s.hemarajanayaka.workers.dev/" target="_blank" rel="noopener">Personal website</a> &middot; <a href="https://orcid.org/0000-0002-4634-6758" target="_blank" rel="noopener">ORCID</a> &middot; <a href="https://github.com/Hemaraja9994" target="_blank" rel="noopener">GitHub</a></span></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
+<script src="js/app.js"></script><script src="js/ui.js"></script><script src="js/export.js"></script>
+</body>
+</html>
