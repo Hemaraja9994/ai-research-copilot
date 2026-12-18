@@ -133,6 +133,7 @@ main>section{margin:0 0 44px}
 .small{font-size:14px;color:var(--muted)}
 .toc{display:flex;flex-wrap:wrap;gap:8px}
 .toc a{white-space:nowrap;text-decoration:none;background:var(--grey);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.hero .toc a{color:var(--navy);background:#fff}.hero .toc a:hover{background:var(--yellow);color:var(--navy)}
 .toc a:hover{background:var(--navy);color:#fff}
 
 /* forms and agent */
