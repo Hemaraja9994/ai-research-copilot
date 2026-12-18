@@ -238,9 +238,10 @@ def build_agent():
   <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
+<div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button></div>
 <p class="small">The AI steps run on a shared free key, so each device gets about 10 agent runs an hour. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 """
-    page("agent.html", "AI agent", body, ("agent.js",))
+    page("agent.html", "AI agent", body, ("agent.js", "export.js"))
 
 
 def build_pubmed():
@@ -255,8 +256,9 @@ def build_pubmed():
   <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn solid">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
 </section>
 <div id="pout"></div>
+<div class="row exportbar" id="pubmed-export" hidden><button class="btn line" data-export="#pout" data-mode="print" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Print or save as PDF →</button><button class="btn line" data-export="#pout" data-mode="word" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Save as Word →</button></div>
 """
-    page("pubmed.html", "PubMed", body, ("pubmed.js",))
+    page("pubmed.html", "PubMed", body, ("pubmed.js", "export.js"))
 
 
 def build_prompts():
@@ -267,10 +269,10 @@ def build_prompts():
         cards = []
         for (t, stream, prompt, check) in items:
             n += 1
-            cards.append(f"""<article class="card prompt" data-text="{E((t+' '+stream+' '+prompt).lower())}">
+            cards.append(f"""<article class="card prompt" id="p{n}" data-text="{E((t+' '+stream+' '+prompt).lower())}">
   <div class="tool-head"><h3>{E(t)}</h3><span class="tag">{E(stream)}</span></div>
   <pre class="ptext">{E(prompt)}</pre>
-  <div class="row actions"><button class="btn copy">Copy</button><a class="btn open" data-to="chatgpt">ChatGPT</a><a class="btn open" data-to="claude">Claude</a><a class="btn open" data-to="perplexity">Perplexity</a></div>
+  <div class="row actions"><button class="btn copy">Copy</button><a class="btn open" data-to="chatgpt">ChatGPT</a><a class="btn open" data-to="claude">Claude</a><a class="btn open" data-to="perplexity">Perplexity</a><button class="btn" data-export="#p{n}" data-mode="print" data-title="Prompt: {E(t)}">PDF</button><button class="btn" data-export="#p{n}" data-mode="word" data-title="Prompt: {E(t)}">Word</button></div>
   <p class="warn"><b>Your check:</b> {E(check)}</p>
 </article>""")
         parts.append(f'<section id="{sid}"><h2 class="title">{E(title)}</h2><div class="grid">{"".join(cards)}</div></section>')
@@ -280,10 +282,12 @@ def build_prompts():
   <p class="lead">{n} prompts for every stage of research. Replace the parts in [square brackets] with your own topic. A good prompt gives a role, context, the task, the format you want, and limits.</p>
   <input id="filter" type="search" placeholder="Filter prompts, e.g. sample size, MPH, consent">
   <p class="small toc">{toc}</p>
+  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Print all prompts →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Save all as Word →</button></div>
+  <p class="small">Saves the prompts shown. Type in the filter first to save only some.</p>
 </section>
 {''.join(parts)}
 """
-    page("prompts.html", "Prompts", body)
+    page("prompts.html", "Prompts", body, ("export.js",))
 
 
 def build_platforms():
@@ -292,13 +296,14 @@ def build_platforms():
   <h1>AI platforms</h1>
   <p class="lead">General assistants, research tools and Indian platforms, each with one research example. {E(CHECKED)}</p>
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
+  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Print the list →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Save list as Word →</button></div>
   <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
 </section>
 <section id="general"><h2 class="title">International general assistants</h2>{tool_cards(GENERAL)}</section>
 <section id="research"><h2 class="title">Research-specific tools</h2>{tool_cards(RESEARCH)}</section>
 <section id="indian"><h2 class="title">Indian platforms</h2><p class="card warn-box">{E(NOTE_INDIAN)}</p>{tool_cards(INDIAN)}</section>
 """
-    page("platforms.html", "Platforms", body)
+    page("platforms.html", "Platforms", body, ("export.js",))
 
 
 def build_addons():

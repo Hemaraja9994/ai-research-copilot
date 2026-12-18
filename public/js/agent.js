@@ -81,6 +81,6 @@
     }).catch(function(err){
       if(err.message==='stop'){set(3,'fail','skipped','<p>Try a broader idea, or edit the search on the PubMed page.</p>');return}
       for(var i=1;i<=4;i++){var s=step(i);if(s.className==='run'){set(i,'fail','stopped','<p class="bad">'+esc(err.message)+'</p>');break}}
-    }).finally(function(){run.disabled=false});
+    }).finally(function(){run.disabled=false;var x=document.getElementById('agent-export');if(x)x.hidden=false});
   });
 })();

@@ -297,5 +297,7 @@ function parseArticle(s) {
     return (label ? label + ": " : "") + clean(m[2]);
   });
   const types = [...s.matchAll(/<PublicationType[^>]*>([\s\S]*?)<\/PublicationType>/g)].map((m) => clean(m[1]));
-  return { pmid, title, journal, year, types: types.slice(0, 3), abstract: parts.join(" ") };
+  const own = s.replace(/<ReferenceList>[\s\S]*?<\/ReferenceList>/g, "");
+  const doi = clean((own.match(/<ELocationID EIdType="doi"[^>]*>([\s\S]*?)<\/ELocationID>/) || own.match(/<ArticleId IdType="doi">([\s\S]*?)<\/ArticleId>/) || [])[1] || "");
+  return { pmid, title, journal, year, doi, types: types.slice(0, 3), abstract: parts.join(" ") };
 }

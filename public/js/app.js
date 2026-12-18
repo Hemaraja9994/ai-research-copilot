@@ -26,7 +26,9 @@ function renderRecords(recs){
   if(!recs||!recs.length) return '<p class="bad">No records found. Try fewer terms or remove a filter.</p>';
   return recs.map(function(r){
     var ab=r.abstract?'<details><summary>Abstract</summary><p>'+esc(r.abstract)+'</p></details>':'<p class="meta">No abstract in PubMed.</p>';
-    return '<div class="rec"><h4><a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(r.pmid)+'/" target="_blank" rel="noopener">'+esc(r.title)+'</a></h4><div class="meta">PMID '+esc(r.pmid)+' · '+esc(r.journal)+' · '+esc(r.year)+(r.types&&r.types.length?' · '+esc(r.types.join(', ')):'')+'</div>'+ab+'</div>';
+    var key=r.doi||r.title||'';
+    var look='<div class="meta look">Look it up: <a href="https://www.semanticscholar.org/search?q='+encodeURIComponent(r.title||'')+'" target="_blank" rel="noopener">Semantic Scholar</a> · <a href="https://scite.ai/search?q='+encodeURIComponent(key)+'" target="_blank" rel="noopener">scite</a> · <a href="https://app.litmaps.com/" target="_blank" rel="noopener" title="Paste the DOI as a seed">Litmaps</a>'+(r.doi?' · DOI '+esc(r.doi):'')+'</div>';
+    return '<div class="rec"><h4><a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(r.pmid)+'/" target="_blank" rel="noopener">'+esc(r.title)+'</a></h4><div class="meta">PMID '+esc(r.pmid)+' · '+esc(r.journal)+' · '+esc(r.year)+(r.types&&r.types.length?' · '+esc(r.types.join(', ')):'')+'</div>'+look+ab+'</div>';
   }).join('');
 }
 // Read a server reply as JSON, and turn empty or non-JSON replies into a plain message.
