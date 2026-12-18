@@ -2,11 +2,14 @@
 (function(){
   var q=document.getElementById('q'),run=document.getElementById('run'),codeEl=document.getElementById('code');
   var needsCode=false, agentOn=true;
-  fetch('/api/status').then(function(r){return r.json()}).then(function(s){
+  fetch('/api/status').then(readJSON).then(function(s){
     agentOn=s.agent==='on'; needsCode=!!s.needsCode;
     if(!agentOn){document.getElementById('agent-off').hidden=false}
     if(needsCode){codeEl.hidden=false}
-  }).catch(function(){});
+  }).catch(function(e){
+    agentOn=false; var box=document.getElementById('agent-off');
+    box.textContent=e.message+' Meanwhile you can use the prompt library in any AI tool.'; box.hidden=false;
+  });
   document.querySelectorAll('.ex').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();q.value=a.textContent;q.focus()})});
 
   function step(n){return document.getElementById('s'+n)}
@@ -15,7 +18,7 @@
   function post(path,body){
     if(needsCode) body.code=codeEl.value;
     return fetch(path,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})
-      .then(function(r){return r.json()}).then(function(d){if(d.error)throw new Error(d.error);return d});
+      .then(readJSON).then(function(d){if(d.error)throw new Error(d.error);return d});
   }
   function looksPersonal(t){return /\d{8,}/.test(t)||/[^\s@]+@[^\s@]+\.[^\s@]+/.test(t)}
 
@@ -47,11 +50,11 @@
     }
     chain.then(function(term){
       set(2,'run','searching');
-      return fetch('/api/pubmed?q='+encodeURIComponent(term)+'&n=8').then(function(r){return r.json()}).then(function(d){
+      return fetch('/api/pubmed?q='+encodeURIComponent(term)+'&n=8').then(readJSON).then(function(d){
         if(d.error) throw new Error(d.error);
         records=d.records||[];
         if(!records.length && plan){ // broaden: fall back to the refined question in plain words
-          return fetch('/api/pubmed?q='+encodeURIComponent(plan.refined_question||question)+'&n=8').then(function(r){return r.json()}).then(function(d2){records=d2.records||[];return d2});
+          return fetch('/api/pubmed?q='+encodeURIComponent(plan.refined_question||question)+'&n=8').then(readJSON).then(function(d2){records=d2.records||[];return d2});
         }
         return d;
       }).then(function(d){

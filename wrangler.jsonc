@@ -1,0 +1,16 @@
+{
+  // Used when the repo is deployed as a Cloudflare Worker (Workers Builds).
+  // Cloudflare Pages ignores this file and uses functions/ and public/ instead.
+  "name": "ai-research-copilot",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    "AI_PROVIDER": "gemini"
+  },
+  "keep_vars": true
+}

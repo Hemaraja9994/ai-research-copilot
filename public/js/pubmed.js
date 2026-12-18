@@ -6,9 +6,9 @@
   b.addEventListener('click',function(){
     var term=q.value.trim(); if(!term){q.focus();return}
     b.disabled=true; out.innerHTML='<p class="small">Searching PubMed…</p>';
-    fetch('/api/pubmed?q='+encodeURIComponent(term)+'&n='+n.value).then(function(r){return r.json()}).then(function(d){
+    fetch('/api/pubmed?q='+encodeURIComponent(term)+'&n='+n.value).then(readJSON).then(function(d){
       if(d.error){out.innerHTML='<p class="bad">'+esc(d.error)+'</p>';return}
       out.innerHTML='<div class="card"><p class="small">'+Number(d.total).toLocaleString()+' records in PubMed for this search. Showing the top '+d.records.length+' by relevance.</p>'+renderRecords(d.records)+'</div>';
-    }).catch(function(){out.innerHTML='<p class="bad">Could not reach PubMed. Check your internet connection and try again.</p>'}).finally(function(){b.disabled=false});
+    }).catch(function(e){out.innerHTML='<p class="bad">'+esc(e&&e.message&&e.message.indexOf('AI service')>=0?e.message.replace('The AI service','The search service'):'Could not reach PubMed. Check your internet connection and try again.')+'</p>'}).finally(function(){b.disabled=false});
   });
 })();

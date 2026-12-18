@@ -29,3 +29,13 @@ function renderRecords(recs){
     return '<div class="rec"><h4><a href="https://pubmed.ncbi.nlm.nih.gov/'+esc(r.pmid)+'/" target="_blank" rel="noopener">'+esc(r.title)+'</a></h4><div class="meta">PMID '+esc(r.pmid)+' · '+esc(r.journal)+' · '+esc(r.year)+(r.types&&r.types.length?' · '+esc(r.types.join(', ')):'')+'</div>'+ab+'</div>';
   }).join('');
 }
+// Read a server reply as JSON, and turn empty or non-JSON replies into a plain message.
+function readJSON(r){
+  return r.text().then(function(t){
+    var d=null; try{d=t?JSON.parse(t):null}catch(e){}
+    if(d) return d;
+    if(r.status===404||r.status===405||/^\s*</.test(t||''))
+      throw new Error('The AI service on this site is not running yet: the server part was not deployed. Ask the site owner to check the Cloudflare setup.');
+    throw new Error('The AI service sent an empty reply (code '+r.status+'). Please try again in a minute.');
+  });
+}
