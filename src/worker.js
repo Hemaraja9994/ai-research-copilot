@@ -180,17 +180,22 @@ function parseJSON(text) {
 async function plan(body, env) {
   const question = String(body.question || "").trim();
   if (question.length < 10) throw new Error("Please type a research idea of at least a few words.");
+  const pick = (v) => String(v || "").replace(/[\r\n]+/g, " ").trim().slice(0, 120) || "not stated";
+  const ctx = { time: pick(body.time), funding: pick(body.funding), access: pick(body.access) };
   const system = [
     "You are a research methods tutor for first-year postgraduates in allied health, public health and hospital administration in India. They work under a Scientific Review Board and an Ethics Committee. You help them think. You do not do the research for them.",
     "Pick one framework and say why in the framework field: PICO only when an intervention can be assigned; PECO for an exposure in an observational study; PIRD for diagnostic accuracy; PEO or SPIDER for experiences and qualitative work; PCC only for a scoping review.",
     "A prevalence survey, audit, waiting-time study or quality-improvement project is a primary study. Never label it PCC.",
-    "If time, funding, access or supervision is not in the idea, write 'not stated'. Do not call the study feasible.",
+    "Judge feasibility first, against the student's stated time, funding and access to participants or records, before the rest of FINER. Where any of these is not stated, say so in Feasible and do not call the study feasible.",
     "Recommend one design and one alternative, and name the main bias of each. For a one-year project with no funding stated, do not recommend a randomised trial. Prefer a design the student can actually finish, and say what would have to be true to choose the stronger design.",
     "PubMed string: two to four concepts. MeSH as Term[Mesh], free text as term[tiab], with British and American spellings. OR inside a concept, AND between concepts. Leave the comparator out unless it is essential. No date or language limits. Do not use a single broad word such as delay[tiab] when a specific phrase exists. Do not use Hospitals, District[Mesh] for a tertiary hospital.",
     "FINER: one short line each. For Novel write only: Not assessed. The student must check PubMed and Shodhganga. Never say a question is novel, new, or locally valuable.",
     "Never invent studies, authors, PMIDs, prevalence figures or sample sizes. Reply with JSON only.",
   ].join(" ");
   const user = `Student's idea: """${question}"""
+Time available: ${ctx.time}
+Funding: ${ctx.funding}
+Access to participants or records: ${ctx.access}
 
 Return JSON with exactly these keys:
 {
@@ -204,6 +209,7 @@ Return JSON with exactly these keys:
 }`;
   const out = parseJSON(await callModel(env, system, user, 1200));
   out.pubmed_query = String(out.pubmed_query || "").slice(0, 1500);
+  out.context = ctx;
   return out;
 }
 
@@ -236,15 +242,28 @@ Return JSON:
   const out = parseJSON(await callModel(env, system, user, 2000));
   // Step 4 is code, not the model. Ignore any citation_check the model may have written.
   delete out.citation_check;
+  const digits = (v) => String(v || "").replace(/\D/g, "");
   const cited = new Set();
-  const text = JSON.stringify(out);
-  for (const m of text.matchAll(/\b(\d{7,9})\b/g)) cited.add(m[1]);
+  const rawTable = Array.isArray(out.table) ? out.table : [];
+  for (const row of rawTable) if (digits(row && row.pmid)) cited.add(digits(row.pmid));
+  for (const m of JSON.stringify({ summary: out.summary, gaps: out.gaps, next_steps: out.next_steps }).matchAll(/\b(\d{7,9})\b/g)) cited.add(m[1]);
   const unknown = [...cited].filter((p) => !allowed.has(p));
+  // Keep only rows whose PMID came from this search, and mark any other number in the text.
+  out.table = rawTable.filter((r) => allowed.has(digits(r && r.pmid)));
+  const removed = rawTable.length - out.table.length;
+  const mark = (t) => String(t || "").replace(/\b(\d{7,9})\b/g, (m) => (allowed.has(m) ? m : m + " (not in this search, ignore)"));
+  out.summary = mark(out.summary);
+  if (Array.isArray(out.gaps)) out.gaps = out.gaps.map(mark);
+  if (Array.isArray(out.next_steps)) out.next_steps = out.next_steps.map(mark);
   out.citation_check = {
+    by: "code",
     retrieved: allowed.size,
     cited: [...cited].filter((p) => allowed.has(p)).length,
     not_in_search: unknown,
-    verdict: unknown.length ? "Warning: some numbers cited were not in the search results. Do not trust them." : "Every PMID cited came from this search.",
+    rows_removed: removed,
+    verdict: unknown.length || removed
+      ? "Warning: the AI cited numbers that were not in this search. Those rows were removed and those numbers are marked. Treat the whole summary with extra care."
+      : "Every PMID cited came from this search.",
   };
   return out;
 }

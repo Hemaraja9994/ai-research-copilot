@@ -34,6 +34,14 @@
 <section class="card">
   <label for="q"><b>Your research idea</b> (no patient or personal data)</label>
   <textarea id="q" rows="3" maxlength="600" placeholder="e.g. Does a WhatsApp reminder improve follow-up visits after cataract surgery?"></textarea>
+  <label for="prog" class="small">Or pick your programme's question from the talk</label>
+  <select id="prog"><option value="">Choose a programme…</option><option value="How common is hypertension among fishermen in coastal Karnataka?">MPH: How common is hypertension among fishermen in coastal Karnataka?</option><option value="What drives anaemia in adolescent girls in India?">MPH: What drives anaemia in adolescent girls in India?</option><option value="Does redesigning the discharge process cut discharge delays?">MHA: Does redesigning the discharge process cut discharge delays?</option><option value="Why do nurses leave hospitals in India?">MHA: Why do nurses leave hospitals in India?</option><option value="Does an app-based CBT programme reduce anxiety in university students?">Clinical Psychology: Does an app-based CBT programme reduce anxiety in university students?</option><option value="Is screen time linked to myopia in school children?">Optometry: Is screen time linked to myopia in school children?</option><option value="Is high-flow nasal oxygen as good as non-invasive ventilation after extubation?">Respiratory Therapy: Is high-flow nasal oxygen as good as non-invasive ventilation after extubation?</option><option value="Does exercise during haemodialysis reduce fatigue?">Renal Dialysis Technology: Does exercise during haemodialysis reduce fatigue?</option><option value="Can deep learning detect pneumonia on chest X-rays as well as radiologists?">Medical Imaging Technology: Can deep learning detect pneumonia on chest X-rays as well as radiologists?</option><option value="Does constraint-induced movement therapy improve upper-limb function after stroke?">Occupational Therapy: Does constraint-induced movement therapy improve upper-limb function after stroke?</option><option value="Can an AI-read ECG detect left ventricular systolic dysfunction?">Cardiovascular Technology: Can an AI-read ECG detect left ventricular systolic dysfunction?</option><option value="Does video laryngoscopy improve first-pass intubation success?">Anaesthesia and OT Technology: Does video laryngoscopy improve first-pass intubation success?</option><option value="How accurate is point-of-care HbA1c against laboratory HPLC?">Medical Laboratory Technology: How accurate is point-of-care HbA1c against laboratory HPLC?</option><option value="How accurate is automated seizure detection on EEG?">Neuroscience Technology: How accurate is automated seizure detection on EEG?</option></select>
+  <p class="small"><b>Before FINER, the agent needs three facts.</b> Leave a box empty and it will say "not stated" instead of calling the study feasible.</p>
+  <div class="ctxgrid">
+    <label>Time available<select id="ctime"><option value="">Not stated</option><option>6 months</option><option>1 year</option><option>18 months</option><option>2 years or more</option></select></label>
+    <label>Funding<select id="cfund"><option value="">Not stated</option><option>No funding</option><option>Small institutional grant</option><option>External grant</option></select></label>
+    <label>Access<select id="cacc"><option value="">Not stated</option><option>One hospital or institution</option><option>Records only, no new participants</option><option>Several sites or the community</option></select></label>
+  </div>
   <div class="row">
     <input id="code" type="text" placeholder="Access code" hidden>
     <button id="run" class="btn solid">Run the agent</button>
@@ -47,7 +55,7 @@
   <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
-<div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button></div>
+<div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button><button class="btn line" id="agent-log">Download search log (CSV) →</button></div>
 <p class="small">The AI steps run on a shared free key, so each device gets about 10 agent runs an hour. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 
 </main>
@@ -63,7 +71,6 @@
     <div>
       <h3>Pages</h3>
       <ul class="flinks"><li><a href="index.html">Start</a></li><li><a href="agent.html">AI agent</a></li><li><a href="pubmed.html">PubMed</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="platforms.html">Platforms</a></li><li><a href="addons.html">Add-ons</a></li><li><a href="skills.html">Skill files</a></li></ul>
-      <p class="small">Put this address on the slides and the QR. The agent runs here: <a href="https://idea-to-impact.clinical-apps.workers.dev/">idea-to-impact.clinical-apps.workers.dev</a>. The pages.dev copy has the same pages, but the agent is switched off there.</p>
     </div>
     <div>
       <h3>Three habits</h3>
@@ -77,7 +84,7 @@
       <h3>Technical help</h3>
       <p><strong>Mr. Hemaraja Nayaka S</strong><br>Associate Professor &middot; MSc (SLP), Dip. in HA &amp; ET (AIISH), PGDBEME<br>Dept. of Audiology &amp; Speech-Language Pathology, Yenepoya Medical College Hospital, Mangaluru</p>
       <ul class="habits contact">
-        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h7l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v7a4 4 0 0 1-4 4C21 38 10 27 10 11a4 4 0 0 1 4-4z"/></svg><span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)<br>M: <a href="tel:+919449499659">9449499659</a></span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7h7l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v7a4 4 0 0 1-4 4C21 38 10 27 10 11a4 4 0 0 1 4-4z"/></svg><span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)</span></li>
         <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="11" width="34" height="26" rx="4"/><circle cx="18" cy="22" r="4"/><path d="M12 31c1-4 11-4 12 0M28 20h8M28 26h6"/></svg><span>RCI: A30294 &middot; ISHA: L-13072161</span></li>
         <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 28l8-8M18 22l-5 5a6 6 0 0 0 8 8l5-5M30 26l5-5a6 6 0 0 0-8-8l-5 5"/></svg><span><a href="https://s.hemarajanayaka.workers.dev/" target="_blank" rel="noopener">Personal website</a> &middot; <a href="https://orcid.org/0000-0002-4634-6758" target="_blank" rel="noopener">ORCID</a> &middot; <a href="https://github.com/Hemaraja9994" target="_blank" rel="noopener">GitHub</a></span></li>
       </ul>

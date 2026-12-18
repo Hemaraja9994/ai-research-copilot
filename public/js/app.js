@@ -41,3 +41,20 @@ function readJSON(r){
     throw new Error('The AI service sent an empty reply (code '+r.status+'). Please try again in a minute.');
   });
 }
+
+// Search log: one CSV row per search actually run, for the methods section.
+window.searchLog=[];
+function logSearch(term,total,recs,note){
+  var d=new Date();
+  window.searchLog.push({date:d.toISOString().slice(0,10),time:d.toTimeString().slice(0,5),term:term,total:total,shown:(recs||[]).length,pmids:(recs||[]).map(function(r){return r.pmid}).join(' '),note:note||''});
+}
+function downloadSearchLog(){
+  if(!window.searchLog.length){alert('Run a search first.');return}
+  var q=function(v){v=String(v==null?'':v);return '"'+v.replace(/"/g,'""')+'"'};
+  var rows=[['database','date_searched','time','interface','exact_search_string','filters','number_of_results','records_shown','pmids_shown','notes']];
+  window.searchLog.forEach(function(e){rows.push(['PubMed',e.date,e.time,'E-utilities via '+location.host,e.term,'none',e.total,e.shown,e.pmids,e.note])});
+  var csv=rows.map(function(r){return r.map(q).join(',')}).join('\r\n');
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));
+  a.download='search_log_'+window.searchLog[0].date+'.csv';document.body.appendChild(a);a.click();a.remove();
+}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#agent-log,#pubmed-log');if(b){e.preventDefault();downloadSearchLog()}});

@@ -2,8 +2,10 @@
 Run: python3 build_site.py
 """
 import html, json, os, re, shutil, zipfile
+from urllib.parse import quote
 from data_platforms import GENERAL, RESEARCH, INDIAN, NOTE_INDIAN, ADDONS
 from data_prompts import STAGES
+import card_data as CARD
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 PUB = os.path.join(ROOT, "public")
@@ -98,7 +100,6 @@ def page(fname, title, body, scripts=()):
     <div>
       <h3>Pages</h3>
       <ul class="flinks">{links}</ul>
-      <p class="small">Put this address on the slides and the QR. The agent runs here: <a href="https://idea-to-impact.clinical-apps.workers.dev/">idea-to-impact.clinical-apps.workers.dev</a>. The pages.dev copy has the same pages, but the agent is switched off there.</p>
     </div>
     <div>
       <h3>Three habits</h3>
@@ -112,7 +113,7 @@ def page(fname, title, body, scripts=()):
       <h3>Technical help</h3>
       <p><strong>Mr. Hemaraja Nayaka S</strong><br>Associate Professor &middot; MSc (SLP), Dip. in HA &amp; ET (AIISH), PGDBEME<br>Dept. of Audiology &amp; Speech-Language Pathology, Yenepoya Medical College Hospital, Mangaluru</p>
       <ul class="habits contact">
-        <li>{icon("phone", "fico")}<span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)<br>M: <a href="tel:+919449499659">9449499659</a></span></li>
+        <li>{icon("phone", "fico")}<span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)</span></li>
         <li>{icon("id", "fico")}<span>RCI: A30294 &middot; ISHA: L-13072161</span></li>
         <li>{icon("link", "fico")}<span><a href="https://s.hemarajanayaka.workers.dev/" target="_blank" rel="noopener">Personal website</a> &middot; <a href="https://orcid.org/0000-0002-4634-6758" target="_blank" rel="noopener">ORCID</a> &middot; <a href="https://github.com/Hemaraja9994" target="_blank" rel="noopener">GitHub</a></span></li>
       </ul>
@@ -177,7 +178,7 @@ CHECKS = [
 
 def workshop_blocks():
     rows = "".join(
-        f"<tr><td>{E(prog)}</td><td>{E(q)}</td><td>{E(n)}</td></tr>"
+        f'<tr><td>{E(prog)}</td><td><a href="agent.html?q={quote(q)}">{E(q)}</a></td><td>{E(n)}</td></tr>'
         for prog, q, n in PROGRAMMES
     )
     links = "".join(
@@ -187,7 +188,7 @@ def workshop_blocks():
     return f"""
 <section>
   <h2 class="title">Your programme, your question</h2>
-  <p>These are the worked examples from the 6 January 2027 session. Type yours into the agent. The last column is a PubMed count from 10 and 18 December 2026, not a fact to cite. Counts change with the exact words. Five records on nurse turnover in India is a gap only after you open the records.</p>
+  <p>These are the worked examples from the 6 January 2027 session. Tap a question to open it in the agent, or type your own. The last column is a PubMed count from 10 and 18 December 2026, not a fact to cite. Counts change with the exact words. Five records on nurse turnover in India is a gap only after you open the records.</p>
   <div class="tablewrap"><table>
     <tr><th>Programme</th><th>Example question</th><th>PubMed records</th></tr>
     {rows}
@@ -208,25 +209,36 @@ def workshop_blocks():
 
 def write_downloads():
     open(os.path.join(PUB, "sample_dialysis_fatigue_codebook.txt"), "w", encoding="utf-8").write(
-"""Synthetic dialysis fatigue dataset — codebook
-File: sample_dialysis_fatigue.csv
+"""Synthetic dialysis fatigue dataset: codebook
+File: sample_dialysis_fatigue.csv (40 rows, 8 columns)
 Made-up rows for teaching. No real patients. Do not add this file to a thesis.
 
-Columns
-- patient_id: a fake code (P01, P02). It is not a hospital number. Do not invent a format like this for real data.
-- age_years: age in years. P07 is 152. That is impossible. Find it before you analyse.
-- sex: F or M.
-- dialysis_vintage_months: months on haemodialysis.
-- group: Exercise or Usual care.
-- fatigue_baseline, fatigue_12wk: a score from about 0 to 52. This file does not say whether a higher score means more fatigue or less. Write that down before any test. Do not let an AI decide the direction.
-- exercise_sessions_attended: sessions in the exercise arm. Usual care is 0.
+Design: 40 adults on maintenance haemodialysis, 20 doing exercise during dialysis
+and 20 on usual care, followed for 12 weeks.
 
-Other planted limits
-- P18 has no fatigue_12wk. That is missing data, not a zero.
-- Several exercise scores go up. Whether that is an improvement depends on the scale direction, which is not in the file.
+Columns
+- patient_id: a fake code (P01 to P40). It is not a hospital number.
+- age_years: age in completed years.
+- sex: F = female, M = male.
+- dialysis_vintage_months: months on haemodialysis at the start.
+- group: Exercise or Usual care.
+- fatigue_baseline: fatigue score at the start, 0 to 52.
+- fatigue_12wk: fatigue score at 12 weeks, 0 to 52. Blank = not measured.
+- exercise_sessions_attended: exercise sessions attended in 12 weeks. Usual care is 0.
+
+Fatigue score direction: HIGHER = LESS FATIGUE (better). The score is built
+like the FACIT-Fatigue scale (0 to 52). So a rise in the exercise arm means
+less fatigue. State this direction in your analysis plan before any test.
+
+Two errors are planted on purpose, as a data-cleaning exercise
+- P07: age 152 years. Impossible. Check the source form; here it is excluded.
+- P18: fatigue_12wk is missing. That is missing data, not a zero.
+With both excluded for teaching, 19 patients per group remain.
 
 What to do
-Describe the data, state the scale direction you are assuming, then re-run the test in JASP or jamovi. The AI's test is a draft.
+Ask the AI to check the data first and list problems by row ID, without
+changing anything. Decide the handling yourself and write it in your plan.
+Then re-run the test in JASP, jamovi or R. The AI's test is a draft.
 """
     )
     open(os.path.join(PUB, "search_log.csv"), "w", encoding="utf-8").write(
@@ -288,7 +300,7 @@ def build_index():
   <div class="grid three">
     <article class="card step reveal"><span class="num">01</span><h3>Question to search</h3><p>Open the <a href="agent.html">AI agent</a>. Type an idea from your own stream, for example <i>"waiting time in the OPD of a tertiary hospital"</i> (MHA) or <i>"anaemia in adolescent girls in Dakshina Kannada"</i> (MPH). Watch it build a PICO and a PubMed search, then search PubMed live.</p></article>
     <article class="card step reveal"><span class="num">02</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts. Then save the result as a PDF or Word file.</p></article>
-    <article class="card step reveal"><span class="num">03</span><h3>Make it yours</h3><p>Pick one prompt from the <a href="prompts.html">library</a>, replace the parts in [square brackets] with your topic, and run it in any AI tool. Then load a <a href="skills.html">skill file</a> and run it again. Compare the answers.</p></article>
+    <article class="card step reveal"><span class="num">03</span><h3>Make it yours</h3><p>Pick one prompt from the <a href="prompts.html">library</a>, replace the parts in [square brackets] with your topic, and run it in any AI tool. Then load a <a href="skills.html">skill file</a> and run it again. Compare the answers. No Wi-Fi? Use the <a href="card.html">one-page prompt card</a>.</p></article>
   </div>
 </section>
 
@@ -309,13 +321,14 @@ def build_index():
     <li><b>Stay the author.</b> You must be able to explain and defend every sentence and every choice.</li>
   </ol>
   <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <a class="btn line" href="sample_dialysis_fatigue_codebook.txt" download>Codebook <span class="arr">&rarr;</span></a></p>
-  <p class="small">No real patients. Read the codebook before any analysis: one age is impossible, one outcome is missing, and the file does not say whether a higher fatigue score is better or worse.</p>
+  <p class="small">No real patients. The fatigue score runs from 0 to 52, and a higher score means less fatigue. Two errors are planted on purpose for the data-cleaning exercise; the codebook names them.</p>
 </section>
 """
     page("index.html", "Start", body + workshop_blocks())
 
 
 def build_agent():
+    prog_opts = "".join(f'<option value="{E(q)}">{E(prog)}: {E(q)}</option>' for prog, q, n in PROGRAMMES)
     body = """
 <section class="hero small">
   <h1>Research agent</h1>
@@ -325,6 +338,14 @@ def build_agent():
 <section class="card">
   <label for="q"><b>Your research idea</b> (no patient or personal data)</label>
   <textarea id="q" rows="3" maxlength="600" placeholder="e.g. Does a WhatsApp reminder improve follow-up visits after cataract surgery?"></textarea>
+  <label for="prog" class="small">Or pick your programme's question from the talk</label>
+  <select id="prog"><option value="">Choose a programme…</option>{prog_opts}</select>
+  <p class="small"><b>Before FINER, the agent needs three facts.</b> Leave a box empty and it will say "not stated" instead of calling the study feasible.</p>
+  <div class="ctxgrid">
+    <label>Time available<select id="ctime"><option value="">Not stated</option><option>6 months</option><option>1 year</option><option>18 months</option><option>2 years or more</option></select></label>
+    <label>Funding<select id="cfund"><option value="">Not stated</option><option>No funding</option><option>Small institutional grant</option><option>External grant</option></select></label>
+    <label>Access<select id="cacc"><option value="">Not stated</option><option>One hospital or institution</option><option>Records only, no new participants</option><option>Several sites or the community</option></select></label>
+  </div>
   <div class="row">
     <input id="code" type="text" placeholder="Access code" hidden>
     <button id="run" class="btn solid">Run the agent</button>
@@ -338,9 +359,10 @@ def build_agent():
   <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
   <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
 </ol>
-<div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button></div>
+<div class="row exportbar" id="agent-export" hidden><button class="btn line" data-export="ol.steps" data-mode="print" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Print or save as PDF →</button><button class="btn line" data-export="ol.steps" data-mode="word" data-title="Research agent results" data-lead="#q" data-lead-label="Research idea">Save as Word →</button><button class="btn line" id="agent-log">Download search log (CSV) →</button></div>
 <p class="small">The AI steps run on a shared free key, so each device gets about 10 agent runs an hour. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
 """
+    body = body.replace("{prog_opts}", prog_opts)
     page("agent.html", "AI agent", body, ("agent.js", "export.js"))
 
 
@@ -356,7 +378,7 @@ def build_pubmed():
   <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn solid">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
 </section>
 <div id="pout"></div>
-<div class="row exportbar" id="pubmed-export" hidden><button class="btn line" data-export="#pout" data-mode="print" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Print or save as PDF →</button><button class="btn line" data-export="#pout" data-mode="word" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Save as Word →</button></div>
+<div class="row exportbar" id="pubmed-export" hidden><button class="btn line" data-export="#pout" data-mode="print" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Print or save as PDF →</button><button class="btn line" data-export="#pout" data-mode="word" data-title="PubMed search results" data-lead="#pq" data-lead-label="Search string">Save as Word →</button><button class="btn line" id="pubmed-log">Download search log (CSV) →</button></div>
 """
     page("pubmed.html", "PubMed", body, ("pubmed.js", "export.js"))
 
@@ -382,7 +404,7 @@ def build_prompts():
   <p class="lead">{n} prompts for every stage of research. Replace the parts in [square brackets] with your own topic. A good prompt gives a role, context, the task, the format you want, and limits.</p>
   <input id="filter" type="search" placeholder="Filter prompts, e.g. sample size, MPH, consent">
   <p class="small toc">{toc}</p>
-  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Print all prompts →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Save all as Word →</button></div>
+  <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Print all prompts →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="Prompt library" data-lead="#filter" data-lead-label="Filter">Save all as Word →</button><a class="btn yellow" href="card.html">One-page prompt card →</a></div>
   <p class="small">Saves the prompts shown. Type in the filter first to save only some.</p>
 </section>
 {''.join(parts)}
@@ -468,10 +490,27 @@ def build_skills():
     page("skills.html", "Skill files", body)
 
 
+def build_card():
+    habits = "".join(f"<li><b>{E(h)}.</b> {E(t)}</li>" for h, t in CARD.HABITS)
+    prompts = "".join(f'<div class="cp"><b>{E(st)}</b><p>{E(t)}</p></div>' for st, t in CARD.PROMPTS)
+    doc = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{E(CARD.TITLE)}</title><link rel="stylesheet" href="css/card.css"></head><body>
+<div class="bar"><a href="index.html">&larr; Back to the site</a><button onclick="window.print()">Print or save as PDF</button><a href="prompt_card.pdf" download>Download PDF</a></div>
+<main class="sheet">
+<header><div><h1>{E(CARD.TITLE)}</h1><p>Works in any AI tool, even when the site is down. Site: <b>{E(CARD.URL)}</b></p></div><img src="img/qr.png" alt="QR code to {E(CARD.URL)}"></header>
+<ul class="habits">{habits}</ul>
+<div class="prompts">{prompts}</div>
+<p class="checks"><b>Check yourself:</b> {E(CARD.CHECKS)}</p>
+<p class="foot">{E(CARD.FOOT)}</p>
+</main></body></html>"""
+    open(os.path.join(PUB, "card.html"), "w", encoding="utf-8").write(doc)
+
+
 def main():
     os.makedirs(PUB, exist_ok=True)
     write_downloads()
     build_index()
+    build_card()
     build_agent()
     build_pubmed()
     build_prompts()

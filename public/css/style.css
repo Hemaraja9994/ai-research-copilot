@@ -233,3 +233,8 @@ html.no-js .reveal{opacity:1;transform:none}
 [hidden]{display:none!important}
 .exportbar{margin:14px 0}
 .rec .look{margin-top:2px}
+.ctxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 12px}
+.ctxgrid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.ctxgrid select{width:100%}
+#prog{width:100%;margin:4px 0 10px}
+@media (max-width:700px){.ctxgrid{grid-template-columns:1fr}}

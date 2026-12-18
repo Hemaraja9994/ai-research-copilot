@@ -3,11 +3,11 @@
 Hands-on website for the talk "From Idea to Impact: AI as Your Research Co-Pilot"
 (YSAHS Annual Workshop on Research Methodology, 6 January 2027).
 
-Live at https://idea-to-impact.clinical-apps.workers.dev. That is the address for the slides and the QR: the agent runs there. https://idea-to-impact.pages.dev serves the same pages, but the agent stays off unless that Pages project has its own `GEMINI_API_KEY`. It runs as one Cloudflare Worker: the pages in `public/` plus a small API in `src/worker.js`.
+Live at https://idea-to-impact.pages.dev (the address on the slides and the QR). It runs as a Cloudflare Pages project: the pages in `public/` plus a small API in `src/worker.js`.
 
 | Page | What it does | Needs an AI key? |
 |---|---|---|
-| Start | Three 15-minute exercises and the rules for using AI | No |
+| Start | Three quick exercises, the programme questions and the rules for using AI | No |
 | AI agent | Plan a question, search PubMed, summarise only what was found, check its own citations | Yes |
 | PubMed | Live PubMed search with titles, abstracts and PMIDs | No |
 | Prompts | 35 prompts across 9 research stages, with Copy and Open-in buttons | No |

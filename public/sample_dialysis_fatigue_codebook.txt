@@ -1,19 +1,30 @@
-Synthetic dialysis fatigue dataset — codebook
-File: sample_dialysis_fatigue.csv
+Synthetic dialysis fatigue dataset: codebook
+File: sample_dialysis_fatigue.csv (40 rows, 8 columns)
 Made-up rows for teaching. No real patients. Do not add this file to a thesis.
 
-Columns
-- patient_id: a fake code (P01, P02). It is not a hospital number. Do not invent a format like this for real data.
-- age_years: age in years. P07 is 152. That is impossible. Find it before you analyse.
-- sex: F or M.
-- dialysis_vintage_months: months on haemodialysis.
-- group: Exercise or Usual care.
-- fatigue_baseline, fatigue_12wk: a score from about 0 to 52. This file does not say whether a higher score means more fatigue or less. Write that down before any test. Do not let an AI decide the direction.
-- exercise_sessions_attended: sessions in the exercise arm. Usual care is 0.
+Design: 40 adults on maintenance haemodialysis, 20 doing exercise during dialysis
+and 20 on usual care, followed for 12 weeks.
 
-Other planted limits
-- P18 has no fatigue_12wk. That is missing data, not a zero.
-- Several exercise scores go up. Whether that is an improvement depends on the scale direction, which is not in the file.
+Columns
+- patient_id: a fake code (P01 to P40). It is not a hospital number.
+- age_years: age in completed years.
+- sex: F = female, M = male.
+- dialysis_vintage_months: months on haemodialysis at the start.
+- group: Exercise or Usual care.
+- fatigue_baseline: fatigue score at the start, 0 to 52.
+- fatigue_12wk: fatigue score at 12 weeks, 0 to 52. Blank = not measured.
+- exercise_sessions_attended: exercise sessions attended in 12 weeks. Usual care is 0.
+
+Fatigue score direction: HIGHER = LESS FATIGUE (better). The score is built
+like the FACIT-Fatigue scale (0 to 52). So a rise in the exercise arm means
+less fatigue. State this direction in your analysis plan before any test.
+
+Two errors are planted on purpose, as a data-cleaning exercise
+- P07: age 152 years. Impossible. Check the source form; here it is excluded.
+- P18: fatigue_12wk is missing. That is missing data, not a zero.
+With both excluded for teaching, 19 patients per group remain.
 
 What to do
-Describe the data, state the scale direction you are assuming, then re-run the test in JASP or jamovi. The AI's test is a draft.
+Ask the AI to check the data first and list problems by row ID, without
+changing anything. Decide the handling yourself and write it in your plan.
+Then re-run the test in JASP, jamovi or R. The AI's test is a draft.
