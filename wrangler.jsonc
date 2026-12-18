@@ -1,0 +1,13 @@
+{
+  // Cloudflare Worker settings for the Research Co-Pilot Lab
+  "name": "ai-research-copilot",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "AI_PROVIDER": "gemini"
+  }
+}

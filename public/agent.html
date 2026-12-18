@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI agent | Research Co-Pilot Lab</title>
+<meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="dot">AI</span> Research Co-Pilot Lab</a>
+    <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">Menu</button>
+  </div>
+  <nav class="wrap nav"><a href="index.html">Start</a><a href="agent.html" class="on">AI agent</a><a href="pubmed.html">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a></nav>
+</header>
+<main class="wrap">
+
+<section class="hero small">
+  <h1>Research agent</h1>
+  <p class="lead">An agent is AI that works in steps and uses tools. This one plans a question, searches PubMed for real records, summarises only what it found, and then checks its own citations.</p>
+</section>
+<div id="agent-off" class="card warn-box" hidden>The AI steps are switched off on this site right now. You can still run step 2 on the <a href="pubmed.html">PubMed page</a>, and use the <a href="prompts.html">prompt library</a> in any AI tool.</div>
+<section class="card">
+  <label for="q"><b>Your research idea</b> (no patient or personal data)</label>
+  <textarea id="q" rows="3" maxlength="600" placeholder="e.g. Does a WhatsApp reminder improve follow-up visits after cataract surgery?"></textarea>
+  <div class="row">
+    <input id="code" type="text" placeholder="Workshop code (shown on screen)" hidden>
+    <button id="run" class="btn primary">Run the agent</button>
+  </div>
+  <p class="small">Examples: <a href="#" class="ex">Prevalence of hypertension among fishermen in coastal Karnataka</a> · <a href="#" class="ex">Effect of a discharge-process redesign on discharge time in a tertiary hospital</a> · <a href="#" class="ex">Exercise during haemodialysis and fatigue</a></p>
+</section>
+
+<ol class="steps">
+  <li id="s1"><h3>Step 1 · Plan <span class="state"></span></h3><div class="out"></div></li>
+  <li id="s2"><h3>Step 2 · Search PubMed (a tool, no AI) <span class="state"></span></h3><div class="out"></div></li>
+  <li id="s3"><h3>Step 3 · Summarise only what was found <span class="state"></span></h3><div class="out"></div></li>
+  <li id="s4"><h3>Step 4 · Check its own citations <span class="state"></span></h3><div class="out"></div></li>
+</ol>
+<p class="small">The AI steps run on a shared key for this workshop. Use it for learning, not for your final work. Your own search, reading and appraisal are what go into your thesis.</p>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital. Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
+    <p class="small">Three habits: <b>Verify</b> every reference and number. <b>De-identify</b>: never enter patient or personal data. <b>Disclose</b> how you used AI.</p>
+  </div>
+</footer>
+<script src="js/app.js"></script><script src="js/agent.js"></script>
+</body>
+</html>

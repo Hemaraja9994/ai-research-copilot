@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill files | Research Co-Pilot Lab</title>
+<meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="index.html"><span class="dot">AI</span> Research Co-Pilot Lab</a>
+    <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">Menu</button>
+  </div>
+  <nav class="wrap nav"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html" class="on">Skill files</a></nav>
+</header>
+<main class="wrap">
+
+<section class="hero small">
+  <h1>Research skill files</h1>
+  <p class="lead">A skill is a set of instructions saved as a SKILL.md file, so the AI follows the same research rules every time. Skills follow an open standard (agentskills.io), and the same text works as instructions in ChatGPT and Gemini.</p>
+  <div class="cta"><a class="btn primary" href="skills/all-research-skills.zip" download>Download all 8 skills</a></div>
+</section>
+<section class="card">
+  <h2>How to use them</h2>
+  <ul>
+    <li><b>Claude:</b> download a skill's zip, then upload it under Settings, Capabilities, Skills (where your plan offers Skills). Or paste the text into a Project's instructions.</li>
+    <li><b>ChatGPT:</b> paste the text into a Project's instructions or a custom GPT's instructions.</li>
+    <li><b>Gemini:</b> paste the text into a Gem's instructions.</li>
+    <li><b>Any chat:</b> paste the text at the start of a new conversation, then ask your question.</li>
+  </ul>
+  <p class="small">Edit them freely for your department. Keep the rules sections: they stop the AI from inventing references and data.</p>
+</section>
+<div class="grid"><article class="card tool">
+  <h3>evidence-table-and-appraisal</h3>
+  <p>Extracts study details into an evidence table from abstracts or full texts the user provides, and guides critical appraisal with the right tool (RoB 2, ROBINS-I, QUADAS-2, JBI, Newcastle-Ottawa, CASP, AMSTAR 2). Use when reading, screening, summarising or appraising research papers.</p>
+  <div class="row"><a class="btn" href="skills/evidence-table-and-appraisal.md" target="_blank">Read</a><a class="btn" href="skills/evidence-table-and-appraisal.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/evidence-table-and-appraisal.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>imrad-manuscript-writer</h3>
+  <p>Helps plan and revise research manuscripts in IMRaD format following the right EQUATOR reporting guideline (CONSORT, STROBE, STARD, PRISMA, COREQ, SQUIRE), keeping the author&#x27;s own content and numbers. Use when outlining, structuring, editing or checking a paper, abstract or thesis chapter.</p>
+  <div class="row"><a class="btn" href="skills/imrad-manuscript-writer.md" target="_blank">Read</a><a class="btn" href="skills/imrad-manuscript-writer.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/imrad-manuscript-writer.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>journal-selection-and-submission</h3>
+  <p>Guides journal shortlisting, checks for predatory or cloned journals, and drafts cover letters and point-by-point replies to reviewers. Use when choosing a journal, preparing a submission or responding to peer review.</p>
+  <div class="row"><a class="btn" href="skills/journal-selection-and-submission.md" target="_blank">Read</a><a class="btn" href="skills/journal-selection-and-submission.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/journal-selection-and-submission.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>pubmed-search-strategist</h3>
+  <p>Builds, explains and refines PubMed search strings with MeSH and free-text terms, translates them for other databases, and writes the search log and methods text. Use when someone needs a literature search, a search string, MeSH terms, or a PRISMA search description.</p>
+  <div class="row"><a class="btn" href="skills/pubmed-search-strategist.md" target="_blank">Read</a><a class="btn" href="skills/pubmed-search-strategist.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/pubmed-search-strategist.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>research-ethics-checker</h3>
+  <p>Reviews research protocols, consent forms and participant information sheets against the ICMR National Ethical Guidelines (2017) and the ICMR guidelines on AI in biomedical research and healthcare (2023), drafts plain-language participant documents, and writes AI-use disclosure statements. Use for ethics committee submissions, consent documents, de-identification and AI disclosure.</p>
+  <div class="row"><a class="btn" href="skills/research-ethics-checker.md" target="_blank">Read</a><a class="btn" href="skills/research-ethics-checker.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/research-ethics-checker.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>research-question-builder</h3>
+  <p>Turns a broad research idea from an allied health, public health or hospital administration postgraduate into a focused, answerable question with the right framework (PICO, PECO, PIRD, PEO, SPIDER, PCC), a FINER check and a suggested study design. Use when a student shares a topic, idea or draft aim.</p>
+  <div class="row"><a class="btn" href="skills/research-question-builder.md" target="_blank">Read</a><a class="btn" href="skills/research-question-builder.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/research-question-builder.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>stats-test-chooser</h3>
+  <p>Chooses the right statistical test from the objective, outcome type and design, explains assumptions, writes commented analysis code in R or Python for synthetic or de-identified data, and turns output into a correct results sentence. Use for questions about statistical tests, analysis plans, code or interpreting output.</p>
+  <div class="row"><a class="btn" href="skills/stats-test-chooser.md" target="_blank">Read</a><a class="btn" href="skills/stats-test-chooser.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/stats-test-chooser.md">Copy text</button></div>
+</article><article class="card tool">
+  <h3>study-design-and-sample-size</h3>
+  <p>Helps choose a study design, sampling method and sample size for allied health, public health and hospital administration studies, showing the formula and arithmetic step by step. Use when someone asks which design to use, how to sample, or how many participants they need.</p>
+  <div class="row"><a class="btn" href="skills/study-design-and-sample-size.md" target="_blank">Read</a><a class="btn" href="skills/study-design-and-sample-size.zip" download>Download for Claude</a><button class="btn copyfile" data-file="skills/study-design-and-sample-size.md">Copy text</button></div>
+</article></div>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital. Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
+    <p class="small">Three habits: <b>Verify</b> every reference and number. <b>De-identify</b>: never enter patient or personal data. <b>Disclose</b> how you used AI.</p>
+  </div>
+</footer>
+<script src="js/app.js"></script>
+</body>
+</html>

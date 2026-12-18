@@ -1,0 +1,274 @@
+// Research Co-Pilot Lab: Cloudflare Worker
+// Serves the static site from /public and runs three small API routes:
+//   POST /api/plan       AI step: question -> framework, PICO parts, PubMed search string
+//   GET  /api/pubmed     No AI: runs the search on PubMed and returns titles and abstracts
+//   POST /api/summarise  AI step: builds an evidence table from the abstracts it was given
+//   GET  /api/status     Says whether the AI agent is switched on (no secrets shown)
+//
+// Settings (Cloudflare dashboard > Worker > Settings > Variables and Secrets):
+//   AI_PROVIDER      "gemini" (default) or "anthropic"
+//   GEMINI_API_KEY   secret, if AI_PROVIDER is gemini
+//   GEMINI_MODEL     optional, default below
+//   ANTHROPIC_API_KEY secret, if AI_PROVIDER is anthropic
+//   ANTHROPIC_MODEL  optional, default below
+//   WORKSHOP_CODE    optional secret; when set, the agent asks for this code
+//   NCBI_API_KEY     optional secret; raises PubMed's limit from 3 to 10 requests a second
+//   NCBI_EMAIL       optional; NCBI asks tools to send a contact email
+
+const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
+const DEFAULT_ANTHROPIC_MODEL = "claude-haiku-5-5";
+const MAX_QUESTION = 600;
+const MAX_RECORDS = 10;
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (!url.pathname.startsWith("/api/")) {
+      return env.ASSETS.fetch(request);
+    }
+    try {
+      if (url.pathname === "/api/status") return json(status(env));
+      if (url.pathname === "/api/pubmed" && request.method === "GET") {
+        return json(await pubmed(url.searchParams.get("q") || "", url.searchParams.get("n"), env));
+      }
+      if (request.method !== "POST") return json({ error: "Use POST for this route." }, 405);
+      const body = await request.json().catch(() => ({}));
+      const gate = checkGate(body, env);
+      if (gate) return json({ error: gate }, 403);
+      if (url.pathname === "/api/plan") return json(await plan(body, env));
+      if (url.pathname === "/api/summarise") return json(await summarise(body, env));
+      return json({ error: "Unknown route." }, 404);
+    } catch (err) {
+      return json({ error: String(err && err.message ? err.message : err) }, 500);
+    }
+  },
+};
+
+function json(obj, status = 200) {
+  return new Response(JSON.stringify(obj), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+}
+
+function status(env) {
+  const provider = (env.AI_PROVIDER || "gemini").toLowerCase();
+  const hasKey = provider === "anthropic" ? !!env.ANTHROPIC_API_KEY : !!env.GEMINI_API_KEY;
+  return {
+    agent: hasKey ? "on" : "off",
+    provider,
+    model: provider === "anthropic" ? env.ANTHROPIC_MODEL || DEFAULT_ANTHROPIC_MODEL : env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL,
+    needsCode: !!env.WORKSHOP_CODE,
+  };
+}
+
+function checkGate(body, env) {
+  if (env.WORKSHOP_CODE && String(body.code || "").trim() !== String(env.WORKSHOP_CODE).trim()) {
+    return "Please enter the workshop code shown on the screen.";
+  }
+  const q = String(body.question || "");
+  if (q.length > MAX_QUESTION) return `Please keep the question under ${MAX_QUESTION} characters.`;
+  // Simple guard against pasted personal data: long digit runs (phone, Aadhaar, IP numbers) and email addresses.
+  if (/\d{8,}/.test(q.replace(/\s/g, "")) || /[\w.+-]+@[\w-]+\.[\w.]+/.test(q)) {
+    return "This looks like it contains a phone number, ID number or email. Never enter patient or personal data here.";
+  }
+  return null;
+}
+
+// ---------- AI calls ----------
+
+async function callModel(env, system, user, maxTokens = 1500) {
+  const provider = (env.AI_PROVIDER || "gemini").toLowerCase();
+  if (provider === "anthropic") {
+    if (!env.ANTHROPIC_API_KEY) throw new Error("The AI agent is switched off: no Anthropic key is set.");
+    const r = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: {
+        "x-api-key": env.ANTHROPIC_API_KEY,
+        "anthropic-version": "2023-06-01",
+        "content-type": "application/json",
+      },
+      body: JSON.stringify({
+        model: env.ANTHROPIC_MODEL || DEFAULT_ANTHROPIC_MODEL,
+        max_tokens: maxTokens,
+        system,
+        messages: [{ role: "user", content: user }],
+      }),
+    });
+    const data = await r.json();
+    if (!r.ok) throw new Error("AI service error: " + (data.error && data.error.message ? data.error.message : r.status));
+    return (data.content || []).map((c) => c.text || "").join("");
+  }
+  if (!env.GEMINI_API_KEY) throw new Error("The AI agent is switched off: no Gemini key is set.");
+  const model = env.GEMINI_MODEL || DEFAULT_GEMINI_MODEL;
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
+    method: "POST",
+    headers: { "x-goog-api-key": env.GEMINI_API_KEY, "content-type": "application/json" },
+    body: JSON.stringify({
+      systemInstruction: { parts: [{ text: system }] },
+      contents: [{ role: "user", parts: [{ text: user }] }],
+      generationConfig: { temperature: 0.2, maxOutputTokens: maxTokens, responseMimeType: "application/json" },
+    }),
+  });
+  const data = await r.json();
+  if (!r.ok) {
+    const msg = data.error && data.error.message ? data.error.message : String(r.status);
+    if (r.status === 429) throw new Error("The AI service is busy (too many people at once). Wait 30 seconds and try again.");
+    throw new Error("AI service error: " + msg);
+  }
+  const parts = (((data.candidates || [])[0] || {}).content || {}).parts || [];
+  return parts.map((p) => p.text || "").join("");
+}
+
+function parseJSON(text) {
+  const t = String(text).trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+  try {
+    return JSON.parse(t);
+  } catch {
+    const m = t.match(/\{[\s\S]*\}/);
+    if (m) return JSON.parse(m[0]);
+    throw new Error("The AI reply was not in the expected format. Please try again.");
+  }
+}
+
+// Step 1: plan
+async function plan(body, env) {
+  const question = String(body.question || "").trim();
+  if (question.length < 10) throw new Error("Please type a research idea of at least a few words.");
+  const system = [
+    "You are a research methods tutor for postgraduate students in allied health, public health and hospital administration in India.",
+    "Turn the student's idea into a searchable research question. Choose the best framework: PICO (interventions), PECO (exposures), PIRD (diagnostic accuracy), PEO or SPIDER (qualitative), PCC (scoping reviews).",
+    "Write a PubMed search string that combines MeSH terms (with [Mesh]) and free-text synonyms (with [tiab]) using OR within a concept and AND between concepts. Do not add date or language limits.",
+    "Judge the question against FINER (Feasible, Interesting, Novel, Ethical, Relevant) in one short line each.",
+    "Never invent studies, authors or PMIDs. Reply with JSON only.",
+  ].join(" ");
+  const user = `Student's idea: """${question}"""
+
+Return JSON with exactly these keys:
+{
+ "framework": "PICO|PECO|PIRD|PEO|SPIDER|PCC",
+ "elements": [{"label": "P", "meaning": "Population", "value": "..."}],
+ "refined_question": "one clear sentence",
+ "study_design": "the most suitable design and why, in one sentence",
+ "pubmed_query": "the search string",
+ "finer": {"Feasible": "...", "Interesting": "...", "Novel": "...", "Ethical": "...", "Relevant": "..."},
+ "caution": "one thing the student must check themselves"
+}`;
+  const out = parseJSON(await callModel(env, system, user, 1200));
+  out.pubmed_query = String(out.pubmed_query || "").slice(0, 1500);
+  return out;
+}
+
+// Step 3: summarise only from retrieved records
+async function summarise(body, env) {
+  const question = String(body.question || "").trim();
+  const records = Array.isArray(body.records) ? body.records.slice(0, MAX_RECORDS) : [];
+  if (!records.length) throw new Error("There are no PubMed records to summarise. Run the search first.");
+  const allowed = new Set(records.map((r) => String(r.pmid)));
+  const corpus = records
+    .map((r) => `PMID ${r.pmid} | ${r.year} | ${r.journal}\nTitle: ${r.title}\nAbstract: ${String(r.abstract || "No abstract available").slice(0, 2500)}`)
+    .join("\n\n---\n\n");
+  const system = [
+    "You are a careful evidence assistant. Use ONLY the PubMed records provided. Never add studies, numbers or PMIDs that are not in the records.",
+    "If an abstract does not report something, write 'not reported'. Keep each cell short. Reply with JSON only.",
+  ].join(" ");
+  const user = `Research question: """${question}"""
+
+Records:
+${corpus}
+
+Return JSON:
+{
+ "table": [{"pmid": "...", "design": "...", "population": "...", "finding": "...", "relevant": "yes|partly|no"}],
+ "summary": "4 to 6 sentences on what these records suggest, citing PMIDs in brackets like [PMID 12345678]",
+ "gaps": ["two or three gaps a student could study"],
+ "next_steps": ["three things the student must do before trusting this, e.g. read full texts, appraise with the right checklist"]
+}`;
+  const out = parseJSON(await callModel(env, system, user, 2000));
+  // Step 4: the agent checks its own citations against what it was given
+  const cited = new Set();
+  const text = JSON.stringify(out);
+  for (const m of text.matchAll(/\b(\d{7,9})\b/g)) cited.add(m[1]);
+  const unknown = [...cited].filter((p) => !allowed.has(p));
+  out.citation_check = {
+    retrieved: allowed.size,
+    cited: [...cited].filter((p) => allowed.has(p)).length,
+    not_in_search: unknown,
+    verdict: unknown.length ? "Warning: some numbers cited were not in the search results. Do not trust them." : "Every PMID cited came from this search.",
+  };
+  return out;
+}
+
+// ---------- PubMed (NCBI E-utilities) ----------
+
+async function pubmed(q, n, env) {
+  q = String(q).trim().slice(0, 1500);
+  if (!q) throw new Error("Type a search first.");
+  const count = Math.min(Math.max(parseInt(n || "8", 10) || 8, 1), MAX_RECORDS);
+  const common = new URLSearchParams({ tool: "research-copilot-lab" });
+  if (env.NCBI_EMAIL) common.set("email", env.NCBI_EMAIL);
+  if (env.NCBI_API_KEY) common.set("api_key", env.NCBI_API_KEY);
+  const base = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
+
+  const sp = new URLSearchParams(common);
+  sp.set("db", "pubmed");
+  sp.set("term", q);
+  sp.set("retmode", "json");
+  sp.set("retmax", String(count));
+  sp.set("sort", "relevance");
+  const sr = await fetch(base + "esearch.fcgi?" + sp.toString());
+  if (!sr.ok) throw new Error(sr.status === 429 ? "PubMed is busy. Wait a few seconds and try again." : "PubMed search failed (" + sr.status + ").");
+  const sj = await sr.json();
+  const ids = (sj.esearchresult && sj.esearchresult.idlist) || [];
+  const total = parseInt((sj.esearchresult && sj.esearchresult.count) || "0", 10);
+  if (!ids.length) return { total, records: [], query: q };
+
+  const fp = new URLSearchParams(common);
+  fp.set("db", "pubmed");
+  fp.set("id", ids.join(","));
+  fp.set("retmode", "xml");
+  const fr = await fetch(base + "efetch.fcgi?" + fp.toString());
+  if (!fr.ok) throw new Error("Could not fetch the abstracts (" + fr.status + ").");
+  const xml = await fr.text();
+  const records = xml
+    .split(/<PubmedArticle>/)
+    .slice(1)
+    .map(parseArticle)
+    .filter((r) => r.pmid);
+  // keep PubMed's relevance order
+  records.sort((a, b) => ids.indexOf(a.pmid) - ids.indexOf(b.pmid));
+  return { total, records, query: q };
+}
+
+function tag(s, name) {
+  const m = s.match(new RegExp(`<${name}[^>]*>([\\s\\S]*?)</${name}>`));
+  return m ? clean(m[1]) : "";
+}
+
+function clean(s) {
+  return s
+    .replace(/<[^>]+>/g, "")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&amp;/g, "&")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseArticle(s) {
+  const pmid = tag(s, "PMID");
+  const title = tag(s, "ArticleTitle");
+  const journal = tag(s, "Title") || tag(s, "ISOAbbreviation");
+  const pubDate = (s.match(/<PubDate>([\s\S]*?)<\/PubDate>/) || [])[1] || "";
+  const year = tag(pubDate, "Year") || (tag(pubDate, "MedlineDate").match(/\d{4}/) || [""])[0];
+  const parts = [...s.matchAll(/<AbstractText([^>]*)>([\s\S]*?)<\/AbstractText>/g)].map((m) => {
+    const label = (m[1].match(/Label="([^"]+)"/) || [])[1];
+    return (label ? label + ": " : "") + clean(m[2]);
+  });
+  const types = [...s.matchAll(/<PublicationType[^>]*>([\s\S]*?)<\/PublicationType>/g)].map((m) => clean(m[1]));
+  return { pmid, title, journal, year, types: types.slice(0, 3), abstract: parts.join(" ") };
+}

@@ -1,0 +1,14 @@
+(function(){
+  var q=document.getElementById('pq'),n=document.getElementById('pn'),b=document.getElementById('prun'),out=document.getElementById('pout'),open=document.getElementById('popen');
+  var pre=new URLSearchParams(location.search).get('q'); if(pre){q.value=pre}
+  function sync(){open.href='https://pubmed.ncbi.nlm.nih.gov/?term='+encodeURIComponent(q.value.trim())}
+  q.addEventListener('input',sync); sync();
+  b.addEventListener('click',function(){
+    var term=q.value.trim(); if(!term){q.focus();return}
+    b.disabled=true; out.innerHTML='<p class="small">Searching PubMed…</p>';
+    fetch('/api/pubmed?q='+encodeURIComponent(term)+'&n='+n.value).then(function(r){return r.json()}).then(function(d){
+      if(d.error){out.innerHTML='<p class="bad">'+esc(d.error)+'</p>';return}
+      out.innerHTML='<div class="card"><p class="small">'+Number(d.total).toLocaleString()+' records in PubMed for this search. Showing the top '+d.records.length+' by relevance.</p>'+renderRecords(d.records)+'</div>';
+    }).catch(function(){out.innerHTML='<p class="bad">Could not reach PubMed. Check your internet connection and try again.</p>'}).finally(function(){b.disabled=false});
+  });
+})();

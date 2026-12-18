@@ -1,0 +1,41 @@
+patient_id,age_years,sex,dialysis_vintage_months,group,fatigue_baseline,fatigue_12wk,exercise_sessions_attended
+P01,38,F,16,Exercise,34,40,30
+P02,72,M,57,Usual care,32,38,0
+P03,49,F,93,Exercise,20,22,29
+P04,51,M,38,Usual care,40,39,0
+P05,73,F,60,Exercise,24,30,29
+P06,54,M,56,Usual care,24,26,0
+P07,152,F,46,Exercise,25,30,27
+P08,35,F,66,Usual care,28,31,0
+P09,58,F,78,Exercise,32,39,33
+P10,36,M,88,Usual care,19,16,0
+P11,64,F,14,Exercise,23,29,25
+P12,51,M,74,Usual care,38,40,0
+P13,71,M,49,Exercise,24,31,24
+P14,72,F,87,Usual care,24,27,0
+P15,56,F,65,Exercise,32,45,31
+P16,43,F,40,Usual care,28,30,0
+P17,48,M,33,Exercise,21,31,27
+P18,38,M,45,Usual care,24,,0
+P19,48,F,23,Exercise,39,44,30
+P20,49,F,36,Usual care,36,35,0
+P21,73,M,31,Exercise,18,25,28
+P22,42,M,56,Usual care,24,24,0
+P23,54,M,84,Exercise,20,30,28
+P24,44,M,19,Usual care,29,34,0
+P25,32,F,11,Exercise,28,32,30
+P26,74,M,45,Usual care,23,23,0
+P27,57,M,89,Exercise,43,52,28
+P28,36,M,55,Usual care,22,22,0
+P29,44,M,16,Exercise,20,22,29
+P30,58,F,96,Usual care,35,31,0
+P31,43,M,79,Exercise,18,26,29
+P32,44,M,42,Usual care,35,38,0
+P33,47,M,48,Exercise,30,38,33
+P34,41,M,69,Usual care,33,35,0
+P35,64,M,64,Exercise,32,37,31
+P36,44,M,33,Usual care,26,22,0
+P37,50,M,34,Exercise,37,42,31
+P38,33,M,55,Usual care,27,23,0
+P39,60,M,95,Exercise,30,40,26
+P40,68,M,39,Usual care,30,32,0
