@@ -3,8 +3,7 @@
 Hands-on website for the talk "From Idea to Impact: AI as Your Research Co-Pilot"
 (YSAHS Annual Workshop on Research Methodology, 6 January 2027).
 
-Live at https://idea-to-impact.pages.dev. It is one Cloudflare Pages project: the pages in `public/`
-plus a small API in `src/worker.js`, run by `functions/api/[[path]].js`.
+Live at https://ai-research-copilot.clinical-apps.workers.dev. It runs as one Cloudflare Worker: the pages in `public/` plus a small API in `src/worker.js`.
 
 | Page | What it does | Needs an AI key? |
 |---|---|---|
