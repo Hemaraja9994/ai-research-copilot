@@ -1,6 +1,6 @@
 # Platform and add-on data for the Research Co-Pilot Lab site.
 # Each entry: name, maker, url, cost, good_for, example, caution
-# Facts checked 10 and 18 December 2026. Tools change fast: re-check before the workshop.
+# Facts checked 10 and 18 December 2026. Tools change fast: re-check before relying on them.
 
 GENERAL = [
     ("ChatGPT", "OpenAI, USA", "https://chatgpt.com", "Free and paid",

@@ -162,7 +162,7 @@ def build_index():
     <div class="cta"><a class="btn yellow" href="agent.html">Try the research agent <span class="arr">&rarr;</span></a><a class="btn ghost" href="prompts.html">Open the prompts <span class="arr">&rarr;</span></a></div>
   </div>
   <div class="hero-side">
-    <p class="lead">A live research agent, a PubMed search box, prompts for every stage of research, AI platforms from India and abroad, add-ons and skill files: everything from the session in one place.</p>
+    <p class="lead">A live research agent, a PubMed search box, prompts for every stage of research, AI platforms from India and abroad, add-ons and skill files, all in one place.</p>
     <div class="callrow"><span class="callico">{icon("agent", "cico")}</span><span><small>Hands-on research lab</small><b>Plan, search, summarise, verify</b></span></div>
   </div>
 </section>
@@ -179,16 +179,16 @@ def build_index():
     <footer><span class="sig">Verify &middot; De-identify &middot; Disclose</span><span class="role">three habits for using AI in research</span></footer>
   </blockquote>
   <div class="split-main">
-    <h2 class="title">Everything from the session, in one place</h2>
+    <h2 class="title">Everything you need, in one place</h2>
     <div class="tiles">{tile_html}</div>
   </div>
 </section>
 
 <section class="band-grey">
-  <h2 class="title center">Try it: three exercises in 15 minutes</h2>
+  <h2 class="title center">Get started: three quick exercises</h2>
   <div class="grid three">
     <article class="card step reveal"><span class="num">01</span><h3>Question to search</h3><p>Open the <a href="agent.html">AI agent</a>. Type an idea from your own stream, for example <i>"waiting time in the OPD of a tertiary hospital"</i> (MHA) or <i>"anaemia in adolescent girls in Dakshina Kannada"</i> (MPH). Watch it build a PICO and a PubMed search, then search PubMed live.</p></article>
-    <article class="card step reveal"><span class="num">02</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts.</p></article>
+    <article class="card step reveal"><span class="num">02</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts. Then save the result as a PDF or Word file.</p></article>
     <article class="card step reveal"><span class="num">03</span><h3>Make it yours</h3><p>Pick one prompt from the <a href="prompts.html">library</a>, replace the parts in [square brackets] with your topic, and run it in any AI tool. Then load a <a href="skills.html">skill file</a> and run it again. Compare the answers.</p></article>
   </div>
 </section>
