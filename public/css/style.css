@@ -230,3 +230,6 @@ html.no-js .reveal{opacity:1;transform:none}
   main{padding:22px 14px 40px}
   .wrap{padding:0 14px}
 }
+[hidden]{display:none!important}
+.exportbar{margin:14px 0}
+.rec .look{margin-top:2px}
