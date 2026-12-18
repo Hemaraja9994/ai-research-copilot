@@ -3,7 +3,7 @@ Run: python3 build_site.py
 """
 import html, json, os, re, shutil, zipfile
 from urllib.parse import quote
-from data_platforms import GENERAL, RESEARCH, INDIAN, NOTE_INDIAN, ADDONS
+from data_platforms import GENERAL, RESEARCH, INDIAN, NOTE_INDIAN, DEEPMIND, NOTE_DEEPMIND, ADDONS
 from data_prompts import STAGES, COUNT as PROMPT_COUNT, render as render_prompt
 import data_connect as CX
 import card_data as CARD
@@ -437,13 +437,14 @@ def build_platforms():
     body = f"""
 <section class="hero small">
   <h1>AI platforms</h1>
-  <p class="lead">General assistants, research tools and Indian platforms, each with one research example. Links checked on 18 Dec 2026.</p>
+  <p class="lead">General assistants, research tools, Google DeepMind's science tools and Indian platforms, each with one research example. Links checked on 18 Dec 2026.</p>
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
   <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Print the list →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Save list as Word →</button></div>
-  <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
+  <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#deepmind">Google DeepMind</a> · <a href="#indian">Indian platforms</a></p>
 </section>
 <section id="general"><h2 class="title">International general assistants</h2>{tool_cards(GENERAL)}</section>
 <section id="research"><h2 class="title">Research-specific tools</h2>{tool_cards(RESEARCH)}</section>
+<section id="deepmind"><h2 class="title">Google DeepMind: open models and science tools</h2><p class="card">{E(NOTE_DEEPMIND)}</p>{tool_cards(DEEPMIND)}</section>
 <section id="indian"><h2 class="title">Indian platforms</h2><p class="card warn-box">{E(NOTE_INDIAN)}</p>{tool_cards(INDIAN)}</section>
 """
     page("platforms.html", "Platforms", body, ("export.js",))

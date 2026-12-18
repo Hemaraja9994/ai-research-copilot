@@ -26,10 +26,10 @@
 </header>
 <div class="banner"><div class="wrap"><section class="hero small">
   <h1>AI platforms</h1>
-  <p class="lead">General assistants, research tools and Indian platforms, each with one research example. Links checked on 18 Dec 2026.</p>
+  <p class="lead">General assistants, research tools, Google DeepMind's science tools and Indian platforms, each with one research example. Links checked on 18 Dec 2026.</p>
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
   <div class="row exportbar"><button class="btn line" data-export="main section[id]" data-mode="print" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Print the list →</button><button class="btn line" data-export="main section[id]" data-mode="word" data-title="AI platforms for research" data-lead="#filter" data-lead-label="Filter">Save list as Word →</button></div>
-  <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
+  <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#deepmind">Google DeepMind</a> · <a href="#indian">Indian platforms</a></p>
 </section></div></div>
 <main class="wrap">
 
@@ -193,6 +193,55 @@
   <p><b>Good for:</b> Chat-based data analysis and charts</p>
   <p><b>Try:</b> Upload a synthetic dataset and ask for descriptive statistics.</p>
   <p class="warn"><b>Watch out:</b> Only synthetic or fully de-identified data. Keep the code it ran.</p>
+</article></div></section>
+<section id="deepmind"><h2 class="title">Google DeepMind: open models and science tools</h2><p class="card">Google DeepMind builds Gemini and a family of science tools. Most are for genetics, proteins and drug discovery; the Gemma models are open, so you can run them on your own computer. Checked 18 December 2026.</p><div class="grid"><article class="card tool" data-text="gemini for science (labs) google deepmind and google research literature insights (built on notebooklm) and hypothesis generation (built on co-scientist), announced at google i/o in may 2026 mph: &quot;generate and rank three testable hypotheses on why anaemia persists in adolescent girls in india despite iron supplementation, with citations.&quot;">
+  <div class="tool-head"><h3><a href="https://labs.google/science" target="_blank" rel="noopener">Gemini for Science (Labs)</a></h3><span class="tag">Free; access opening gradually</span></div>
+  <p class="maker">Google DeepMind and Google Research</p>
+  <p><b>Good for:</b> Literature Insights (built on NotebookLM) and Hypothesis Generation (built on Co-Scientist), announced at Google I/O in May 2026</p>
+  <p><b>Try:</b> MPH: &quot;Generate and rank three testable hypotheses on why anaemia persists in adolescent girls in India despite iron supplementation, with citations.&quot;</p>
+  <p class="warn"><b>Watch out:</b> Register and wait for access. Hypotheses are starting points: check every citation and judge feasibility yourself.</p>
+</article>
+<article class="card tool" data-text="gemma 4 google deepmind open models (e2b to 31b) that run on your own laptop or server through ollama or lm studio, so text never leaves your computer msc: summarise de-identified interview transcripts offline and draft first-pass codes for thematic analysis.">
+  <div class="tool-head"><h3><a href="https://deepmind.google/models/gemma/" target="_blank" rel="noopener">Gemma 4</a></h3><span class="tag">Free, open weights (Apache 2.0)</span></div>
+  <p class="maker">Google DeepMind</p>
+  <p><b>Good for:</b> Open models (E2B to 31B) that run on your own laptop or server through Ollama or LM Studio, so text never leaves your computer</p>
+  <p><b>Try:</b> MSc: summarise de-identified interview transcripts offline and draft first-pass codes for thematic analysis.</p>
+  <p class="warn"><b>Watch out:</b> Small models make more mistakes than Gemini. Your institution&#x27;s data rules still apply, even offline.</p>
+</article>
+<article class="card tool" data-text="medgemma 2 google research and google deepmind a health-tuned gemma model (released 3 december 2026) for building research tools that read medical text and images mha or informatics project: build and validate a tool that drafts structured summaries from de-identified discharge notes.">
+  <div class="tool-head"><h3><a href="https://developers.google.com/health-ai-developer-foundations/medgemma" target="_blank" rel="noopener">MedGemma 2</a></h3><span class="tag">Free, open model (HAI-DEF terms)</span></div>
+  <p class="maker">Google Research and Google DeepMind</p>
+  <p><b>Good for:</b> A health-tuned Gemma model (released 3 December 2026) for building research tools that read medical text and images</p>
+  <p><b>Try:</b> MHA or informatics project: build and validate a tool that drafts structured summaries from de-identified discharge notes.</p>
+  <p class="warn"><b>Watch out:</b> Google says it is not clinical-grade. Never use its output for a patient decision; validate it against experts first.</p>
+</article>
+<article class="card tool" data-text="alphafold server google deepmind alphafold 3 predictions of how a protein binds dna, rna, small molecules and other proteins msc or phd: predict a normal and a variant protein and compare the two structures in a figure.">
+  <div class="tool-head"><h3><a href="https://alphafoldserver.com" target="_blank" rel="noopener">AlphaFold Server</a></h3><span class="tag">Free for non-commercial research</span></div>
+  <p class="maker">Google DeepMind</p>
+  <p><b>Good for:</b> AlphaFold 3 predictions of how a protein binds DNA, RNA, small molecules and other proteins</p>
+  <p><b>Try:</b> MSc or PhD: predict a normal and a variant protein and compare the two structures in a figure.</p>
+  <p class="warn"><b>Watch out:</b> Non-commercial use only, under its output terms. A prediction is not an experiment.</p>
+</article>
+<article class="card tool" data-text="alphafold protein structure database google deepmind and embl-ebi ready-made predicted structures for over 200 million proteins, with alphamissense scores on human proteins msc: open connexin 26 (gjb2), the commonest gene in inherited hearing loss, and see where reported variants sit.">
+  <div class="tool-head"><h3><a href="https://alphafold.ebi.ac.uk" target="_blank" rel="noopener">AlphaFold Protein Structure Database</a></h3><span class="tag">Free</span></div>
+  <p class="maker">Google DeepMind and EMBL-EBI</p>
+  <p><b>Good for:</b> Ready-made predicted structures for over 200 million proteins, with AlphaMissense scores on human proteins</p>
+  <p><b>Try:</b> MSc: open connexin 26 (GJB2), the commonest gene in inherited hearing loss, and see where reported variants sit.</p>
+  <p class="warn"><b>Watch out:</b> A predicted structure is a model. Read the confidence colours (pLDDT) before drawing conclusions.</p>
+</article>
+<article class="card tool" data-text="alphamissense google deepmind likely-pathogenic or likely-benign scores for 71 million possible missense variants in human proteins msc genetics: check the score of each gjb2 missense variant reported in a published indian hearing-loss cohort.">
+  <div class="tool-head"><h3><a href="https://deepmind.google/research/projects/alphamissense/" target="_blank" rel="noopener">AlphaMissense</a></h3><span class="tag">Free for research (scores downloadable)</span></div>
+  <p class="maker">Google DeepMind</p>
+  <p><b>Good for:</b> Likely-pathogenic or likely-benign scores for 71 million possible missense variants in human proteins</p>
+  <p><b>Try:</b> MSc genetics: check the score of each GJB2 missense variant reported in a published Indian hearing-loss cohort.</p>
+  <p class="warn"><b>Watch out:</b> Supporting evidence only under ACMG rules. It cannot diagnose a patient on its own.</p>
+</article>
+<article class="card tool" data-text="alphagenome 2 and alphagenome atlas google deepmind how a dna change, including non-coding ones, alters gene activity in specific cell types. the atlas holds precomputed predictions for about 9 billion variants; the api (alphagenome 2, november 2026) scores new ones msc genetics: look up a non-coding variant near a hearing-loss gene and see which cell types the model says it affects.">
+  <div class="tool-head"><h3><a href="https://alphagenome.google/atlas" target="_blank" rel="noopener">AlphaGenome 2 and AlphaGenome Atlas</a></h3><span class="tag">Free for non-commercial research</span></div>
+  <p class="maker">Google DeepMind</p>
+  <p><b>Good for:</b> How a DNA change, including non-coding ones, alters gene activity in specific cell types. The Atlas holds precomputed predictions for about 9 billion variants; the API (AlphaGenome 2, November 2026) scores new ones</p>
+  <p><b>Try:</b> MSc genetics: look up a non-coding variant near a hearing-loss gene and see which cell types the model says it affects.</p>
+  <p class="warn"><b>Watch out:</b> Research use only; predictions need lab or clinical confirmation. Commercial use goes through Google Cloud.</p>
 </article></div></section>
 <section id="indian"><h2 class="title">Indian platforms</h2><p class="card warn-box">Tools come and go. Ola Krutrim&#x27;s Kruti assistant went offline in 2026. Keep your own copies of prompts, outputs and data, and never build a project on one tool.</p><div class="grid"><article class="card tool" data-text="indus by sarvam sarvam ai, bengaluru chat in indian languages, by typing or speaking; runs on sarvam&#x27;s 105-billion-parameter model &quot;explain this participant information sheet in simple kannada for a village audience.&quot;">
   <div class="tool-head"><h3><a href="https://indus.sarvam.ai" target="_blank" rel="noopener">Indus by Sarvam</a></h3><span class="tag">Free (beta)</span></div>

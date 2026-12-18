@@ -142,6 +142,40 @@ INDIAN = [
 NOTE_INDIAN = ("Tools come and go. Ola Krutrim's Kruti assistant went offline in 2026. "
                "Keep your own copies of prompts, outputs and data, and never build a project on one tool.")
 
+DEEPMIND = [
+    ("Gemini for Science (Labs)", "Google DeepMind and Google Research", "https://labs.google/science", "Free; access opening gradually",
+     "Literature Insights (built on NotebookLM) and Hypothesis Generation (built on Co-Scientist), announced at Google I/O in May 2026",
+     "MPH: \"Generate and rank three testable hypotheses on why anaemia persists in adolescent girls in India despite iron supplementation, with citations.\"",
+     "Register and wait for access. Hypotheses are starting points: check every citation and judge feasibility yourself."),
+    ("Gemma 4", "Google DeepMind", "https://deepmind.google/models/gemma/", "Free, open weights (Apache 2.0)",
+     "Open models (E2B to 31B) that run on your own laptop or server through Ollama or LM Studio, so text never leaves your computer",
+     "MSc: summarise de-identified interview transcripts offline and draft first-pass codes for thematic analysis.",
+     "Small models make more mistakes than Gemini. Your institution's data rules still apply, even offline."),
+    ("MedGemma 2", "Google Research and Google DeepMind", "https://developers.google.com/health-ai-developer-foundations/medgemma", "Free, open model (HAI-DEF terms)",
+     "A health-tuned Gemma model (released 3 December 2026) for building research tools that read medical text and images",
+     "MHA or informatics project: build and validate a tool that drafts structured summaries from de-identified discharge notes.",
+     "Google says it is not clinical-grade. Never use its output for a patient decision; validate it against experts first."),
+    ("AlphaFold Server", "Google DeepMind", "https://alphafoldserver.com", "Free for non-commercial research",
+     "AlphaFold 3 predictions of how a protein binds DNA, RNA, small molecules and other proteins",
+     "MSc or PhD: predict a normal and a variant protein and compare the two structures in a figure.",
+     "Non-commercial use only, under its output terms. A prediction is not an experiment."),
+    ("AlphaFold Protein Structure Database", "Google DeepMind and EMBL-EBI", "https://alphafold.ebi.ac.uk", "Free",
+     "Ready-made predicted structures for over 200 million proteins, with AlphaMissense scores on human proteins",
+     "MSc: open connexin 26 (GJB2), the commonest gene in inherited hearing loss, and see where reported variants sit.",
+     "A predicted structure is a model. Read the confidence colours (pLDDT) before drawing conclusions."),
+    ("AlphaMissense", "Google DeepMind", "https://deepmind.google/research/projects/alphamissense/", "Free for research (scores downloadable)",
+     "Likely-pathogenic or likely-benign scores for 71 million possible missense variants in human proteins",
+     "MSc genetics: check the score of each GJB2 missense variant reported in a published Indian hearing-loss cohort.",
+     "Supporting evidence only under ACMG rules. It cannot diagnose a patient on its own."),
+    ("AlphaGenome 2 and AlphaGenome Atlas", "Google DeepMind", "https://alphagenome.google/atlas", "Free for non-commercial research",
+     "How a DNA change, including non-coding ones, alters gene activity in specific cell types. The Atlas holds precomputed predictions for about 9 billion variants; the API (AlphaGenome 2, November 2026) scores new ones",
+     "MSc genetics: look up a non-coding variant near a hearing-loss gene and see which cell types the model says it affects.",
+     "Research use only; predictions need lab or clinical confirmation. Commercial use goes through Google Cloud."),
+]
+
+NOTE_DEEPMIND = ("Google DeepMind builds Gemini and a family of science tools. Most are for genetics, proteins and drug discovery; "
+                 "the Gemma models are open, so you can run them on your own computer. Checked 18 December 2026.")
+
 ADDONS = [
     # name, where it lives, url, what it adds, example
     ("Zotero Connector + Word plugin", "Chrome, Edge, Firefox; Microsoft Word", "https://www.zotero.org",
