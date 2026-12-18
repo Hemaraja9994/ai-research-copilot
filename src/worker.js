@@ -285,7 +285,7 @@ async function pubmed(q, n, env) {
   sp.set("retmode", "json");
   sp.set("retmax", String(count));
   sp.set("sort", "relevance");
-  const sr = await fetch(base + "esearch.fcgi?" + sp.toString());
+  const sr = await ncbi(base + "esearch.fcgi?" + sp.toString());
   if (!sr.ok) throw new Error(sr.status === 429 ? "PubMed is busy. Wait a few seconds and try again." : "PubMed search failed (" + sr.status + ").");
   const sj = await sr.json();
   const ids = (sj.esearchresult && sj.esearchresult.idlist) || [];
@@ -296,8 +296,9 @@ async function pubmed(q, n, env) {
   fp.set("db", "pubmed");
   fp.set("id", ids.join(","));
   fp.set("retmode", "xml");
-  const fr = await fetch(base + "efetch.fcgi?" + fp.toString());
-  if (!fr.ok) throw new Error("Could not fetch the abstracts (" + fr.status + ").");
+  await sleep(400);
+  const fr = await ncbi(base + "efetch.fcgi?" + fp.toString());
+  if (!fr.ok) throw new Error(fr.status === 429 ? "PubMed is busy right now. Wait 20 seconds and press Run again." : "Could not fetch the abstracts (" + fr.status + ").");
   const xml = await fr.text();
   const records = xml
     .split(/<PubmedArticle>/)
@@ -307,6 +308,21 @@ async function pubmed(q, n, env) {
   // keep PubMed's relevance order
   records.sort((a, b) => ids.indexOf(a.pmid) - ids.indexOf(b.pmid));
   return { total, records, query: q };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// NCBI allows about 3 requests a second per address without a key, and the
+// address is shared, so a busy reply (429) is retried with growing waits.
+async function ncbi(url) {
+  const waits = [800, 1600, 3200, 5000];
+  let r;
+  for (let i = 0; i <= waits.length; i++) {
+    r = await fetch(url, { headers: { "User-Agent": "research-copilot-lab/1.0" } });
+    if (r.status !== 429 && r.status !== 503) return r;
+    if (i < waits.length) await sleep(waits[i] + Math.floor(Math.random() * 400));
+  }
+  return r;
 }
 
 function tag(s, name) {
