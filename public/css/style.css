@@ -176,7 +176,7 @@ code{background:var(--grey);padding:1px 6px;border-radius:6px}
 
 /* footer */
 .foot{background:var(--navy3);color:#b9c6da;margin-top:56px;font-size:15px}
-.foot .cols{display:grid;grid-template-columns:1.3fr .8fr 1.1fr;gap:36px;padding-top:52px;padding-bottom:36px}
+.foot .cols{display:grid;grid-template-columns:1.2fr .7fr 1fr 1.3fr;gap:36px;padding-top:52px;padding-bottom:36px}
 .foot h3{color:#fff;font-size:18px;margin:0 0 14px}
 .foot strong{color:#fff}
 .foot p{margin:.4em 0}
@@ -191,6 +191,10 @@ code{background:var(--grey);padding:1px 6px;border-radius:6px}
 .fbar .wrap{padding-top:14px;padding-bottom:14px}
 .totop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:20px;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s;z-index:30}
 body.scrolled .totop{opacity:1;transform:none;pointer-events:auto}
+
+.foot a{color:#dbe4f3}.foot a:hover{color:var(--yellow)}
+.contact span{font-size:14px}
+@media (max-width:1100px){.foot .cols{grid-template-columns:1fr 1fr}}
 
 /* motion */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}

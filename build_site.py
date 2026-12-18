@@ -32,6 +32,9 @@ ICONS = {
     "check": '<circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/>',
     "shield": '<path d="M24 6l15 6v11c0 9-6 16-15 19C15 39 9 32 9 23V12z"/><path d="M18 24h12"/>',
     "pen": '<path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l12-4"/>',
+    "phone": '<path d="M14 7h7l3 9-5 3a24 24 0 0 0 10 10l3-5 9 3v7a4 4 0 0 1-4 4C21 38 10 27 10 11a4 4 0 0 1 4-4z"/>',
+    "link": '<path d="M20 28l8-8M18 22l-5 5a6 6 0 0 0 8 8l5-5M30 26l5-5a6 6 0 0 0-8-8l-5 5"/>',
+    "id": '<rect x="7" y="11" width="34" height="26" rx="4"/><circle cx="18" cy="22" r="4"/><path d="M12 31c1-4 11-4 12 0M28 20h8M28 26h6"/>',
     "spark": '<path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/>',
 }
 
@@ -107,6 +110,15 @@ def page(fname, title, body, scripts=()):
         <li>{icon("check", "fico")}<span><b>Verify</b> every reference and number.</span></li>
         <li>{icon("shield", "fico")}<span><b>De-identify:</b> never enter patient or personal data.</span></li>
         <li>{icon("pen", "fico")}<span><b>Disclose</b> how you used AI.</span></li>
+      </ul>
+    </div>
+    <div id="contact">
+      <h3>Technical help</h3>
+      <p><strong>Mr. Hemaraja Nayaka S</strong><br>Associate Professor &middot; MSc (SLP), Dip. in HA &amp; ET (AIISH), PGDBEME<br>Dept. of Audiology &amp; Speech-Language Pathology, Yenepoya Medical College Hospital, Mangaluru</p>
+      <ul class="habits contact">
+        <li>{icon("phone", "fico")}<span>T: <a href="tel:+918242204667">0824-2204667</a> (Ext 2229)<br>M: <a href="tel:+919449499659">9449499659</a></span></li>
+        <li>{icon("id", "fico")}<span>RCI: A30294 &middot; ISHA: L-13072161</span></li>
+        <li>{icon("link", "fico")}<span><a href="https://s.hemarajanayaka.workers.dev/" target="_blank" rel="noopener">Personal website</a> &middot; <a href="https://orcid.org/0000-0002-4634-6758" target="_blank" rel="noopener">ORCID</a> &middot; <a href="https://github.com/Hemaraja9994" target="_blank" rel="noopener">GitHub</a></span></li>
       </ul>
     </div>
   </div>
