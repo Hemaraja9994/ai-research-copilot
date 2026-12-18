@@ -3,27 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Platforms | Research Co-Pilot Lab</title>
+<title>Platforms | From Idea to Impact</title>
 <meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<meta name="theme-color" content="#12284a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="index.html"><span class="dot">AI</span> Research Co-Pilot Lab</a>
-    <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">Menu</button>
-  </div>
-  <nav class="wrap nav"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html" class="on">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a></nav>
+<body class="inner">
+<div class="strip"><div class="wrap">
+  <span><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg> Annual Workshop on Research Methodology, YSAHS</span>
+  <span class="strip-r"><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg> Day 2 &middot; Wed 6 Jan 2027 &middot; 1:30 to 2:30 pm</span>
+</div></div>
+<header class="top" id="top">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="index.html"><span class="mark"><svg class="mico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></span><span class="bname">Idea to Impact<small>AI research co-pilot</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html" class="on">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a></nav>
+    <a class="btn yellow navcta" href="agent.html">Try the agent <span class="arr">&rarr;</span></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div></div>
 </header>
-<main class="wrap">
-
-<section class="hero small">
+<div class="banner"><div class="wrap"><section class="hero small">
   <h1>AI platforms</h1>
   <p class="lead">General assistants, research tools and Indian platforms, each with one research example. Checked 18 December 2026. Tools change quickly: check before you rely on one.</p>
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
   <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
-</section>
-<section id="general"><h2>International general assistants</h2><div class="grid"><article class="card tool" data-text="chatgpt openai, usa brainstorming, drafting, analysing a spreadsheet you upload mph: &quot;suggest five feasible questions on hypertension among fishermen in dakshina kannada, with the study design for each.&quot;">
+</section></div></div>
+<main class="wrap">
+
+<section id="general"><h2 class="title">International general assistants</h2><div class="grid"><article class="card tool" data-text="chatgpt openai, usa brainstorming, drafting, analysing a spreadsheet you upload mph: &quot;suggest five feasible questions on hypertension among fishermen in dakshina kannada, with the study design for each.&quot;">
   <div class="tool-head"><h3><a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></h3><span class="tag">Free and paid</span></div>
   <p class="maker">OpenAI, USA</p>
   <p><b>Good for:</b> Brainstorming, drafting, analysing a spreadsheet you upload</p>
@@ -93,7 +102,7 @@
   <p><b>Try:</b> &quot;Summarise this 60-page guideline (public PDF) into a one-page checklist.&quot;</p>
   <p class="warn"><b>Watch out:</b> Check where your data is stored before uploading.</p>
 </article></div></section>
-<section id="research"><h2>Research-specific tools</h2><div class="grid"><article class="card tool" data-text="pubmed ncbi, us national library of medicine the search you report in your methods; mesh terms every stream: run and save the search string your ai tool suggests.">
+<section id="research"><h2 class="title">Research-specific tools</h2><div class="grid"><article class="card tool" data-text="pubmed ncbi, us national library of medicine the search you report in your methods; mesh terms every stream: run and save the search string your ai tool suggests.">
   <div class="tool-head"><h3><a href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener">PubMed</a></h3><span class="tag">Free</span></div>
   <p class="maker">NCBI, US National Library of Medicine</p>
   <p><b>Good for:</b> The search you report in your methods; MeSH terms</p>
@@ -184,7 +193,7 @@
   <p><b>Try:</b> Upload a synthetic dataset and ask for descriptive statistics.</p>
   <p class="warn"><b>Watch out:</b> Only synthetic or fully de-identified data. Keep the code it ran.</p>
 </article></div></section>
-<section id="indian"><h2>Indian platforms</h2><p class="card warn-box">Tools come and go. Ola Krutrim&#x27;s Kruti assistant went offline in 2026. Keep your own copies of prompts, outputs and data, and never build a project on one tool.</p><div class="grid"><article class="card tool" data-text="indus by sarvam sarvam ai, bengaluru chat in indian languages, by typing or speaking; runs on sarvam&#x27;s 105-billion-parameter model &quot;explain this participant information sheet in simple kannada for a village audience.&quot;">
+<section id="indian"><h2 class="title">Indian platforms</h2><p class="card warn-box">Tools come and go. Ola Krutrim&#x27;s Kruti assistant went offline in 2026. Keep your own copies of prompts, outputs and data, and never build a project on one tool.</p><div class="grid"><article class="card tool" data-text="indus by sarvam sarvam ai, bengaluru chat in indian languages, by typing or speaking; runs on sarvam&#x27;s 105-billion-parameter model &quot;explain this participant information sheet in simple kannada for a village audience.&quot;">
   <div class="tool-head"><h3><a href="https://indus.sarvam.ai" target="_blank" rel="noopener">Indus by Sarvam</a></h3><span class="tag">Free (beta)</span></div>
   <p class="maker">Sarvam AI, Bengaluru</p>
   <p><b>Good for:</b> Chat in Indian languages, by typing or speaking; runs on Sarvam&#x27;s 105-billion-parameter model</p>
@@ -249,12 +258,36 @@
 </article></div></section>
 
 </main>
-<footer class="foot">
+<section class="ctaband">
   <div class="wrap">
-    <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital. Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
-    <p class="small">Three habits: <b>Verify</b> every reference and number. <b>De-identify</b>: never enter patient or personal data. <b>Disclose</b> how you used AI.</p>
+    <div class="cta-ico"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></div>
+    <h2>Bring a research question.<br>Leave with a plan you can check.</h2>
+    <a class="btn yellow" href="agent.html">Run the research agent <span class="arr">&rarr;</span></a>
   </div>
+</section>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h3>About this session</h3>
+      <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital.</p>
+      <p>Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul class="flinks"><li><a href="index.html">Start</a></li><li><a href="agent.html">AI agent</a></li><li><a href="pubmed.html">PubMed</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="platforms.html">Platforms</a></li><li><a href="addons.html">Add-ons</a></li><li><a href="skills.html">Skill files</a></li></ul>
+    </div>
+    <div>
+      <h3>Three habits</h3>
+      <ul class="habits">
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg><span><b>Verify</b> every reference and number.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l15 6v11c0 9-6 16-15 19C15 39 9 32 9 23V12z"/><path d="M18 24h12"/></svg><span><b>De-identify:</b> never enter patient or personal data.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l12-4"/></svg><span><b>Disclose</b> how you used AI.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbar"><div class="wrap">Made for the YSAHS research methodology workshop. Practice data on this site is synthetic.</div></div>
 </footer>
-<script src="js/app.js"></script>
+<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
+<script src="js/app.js"></script><script src="js/ui.js"></script>
 </body>
 </html>

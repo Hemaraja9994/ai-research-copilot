@@ -1,7 +1,7 @@
 """Builds the static pages of the Research Co-Pilot Lab into ./public.
 Run: python3 build_site.py
 """
-import html, json, os, shutil, zipfile
+import html, json, os, re, shutil, zipfile
 from data_platforms import GENERAL, RESEARCH, INDIAN, NOTE_INDIAN, ADDONS
 from data_prompts import STAGES
 
@@ -21,37 +21,98 @@ NAV = [
 ]
 
 
+ICONS = {
+    # Simple line icons drawn for this site (48 x 48, stroke only).
+    "agent": '<rect x="10" y="14" width="28" height="22" rx="6"/><circle cx="19" cy="25" r="2.5"/><circle cx="29" cy="25" r="2.5"/><path d="M24 14V8M20 8h8M6 23v6M42 23v6M19 31h10"/>',
+    "search": '<circle cx="21" cy="21" r="12"/><path d="M30 30l11 11M15 21a6 6 0 0 1 6-6"/>',
+    "prompt": '<path d="M8 10h32v22H22l-9 7v-7H8z"/><path d="M15 18h18M15 24h12"/>',
+    "globe": '<circle cx="24" cy="24" r="16"/><ellipse cx="24" cy="24" rx="7" ry="16"/><path d="M8 24h32M11 15h26M11 33h26"/>',
+    "plug": '<path d="M18 6v9M30 6v9M13 15h22v7a11 11 0 0 1-22 0z"/><path d="M24 33v9"/>',
+    "file": '<path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9M18 24h14M18 30h14M18 36h9"/>',
+    "check": '<circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/>',
+    "shield": '<path d="M24 6l15 6v11c0 9-6 16-15 19C15 39 9 32 9 23V12z"/><path d="M18 24h12"/>',
+    "pen": '<path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l12-4"/>',
+    "spark": '<path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/>',
+}
+
+
+def icon(name, cls="ico"):
+    return f'<svg class="{cls}" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{ICONS[name]}</svg>'
+
+
 def page(fname, title, body, scripts=()):
     nav = "".join(
         f'<a href="{h}"{" class=\"on\"" if h == fname else ""}>{E(t)}</a>' for h, t in NAV
     )
-    js = "".join(f'<script src="js/{s}"></script>' for s in ("app.js",) + tuple(scripts))
+    js = "".join(f'<script src="js/{s}"></script>' for s in ("app.js", "ui.js") + tuple(scripts))
+    # The first <section class="hero..."> becomes a full-width banner above the page.
+    banner = ""
+    m = re.match(r'\s*(<section class="hero[^"]*">.*?</section>)', body, re.S)
+    if m:
+        banner = m.group(1)
+        body = body[m.end():]
+    is_home = fname == "index.html"
+    links = "".join(f'<li><a href="{h}">{E(t)}</a></li>' for h, t in NAV)
     doc = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{E(title)} | Research Co-Pilot Lab</title>
+<title>{E(title)} | From Idea to Impact</title>
 <meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<meta name="theme-color" content="#12284a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="index.html"><span class="dot">AI</span> Research Co-Pilot Lab</a>
-    <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">Menu</button>
-  </div>
-  <nav class="wrap nav">{nav}</nav>
+<body class="{'home' if is_home else 'inner'}">
+<div class="strip"><div class="wrap">
+  <span>{icon("spark", "sico")} Annual Workshop on Research Methodology, YSAHS</span>
+  <span class="strip-r">{icon("check", "sico")} Day 2 &middot; Wed 6 Jan 2027 &middot; 1:30 to 2:30 pm</span>
+</div></div>
+<header class="top" id="top">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="index.html"><span class="mark">{icon("spark", "mico")}</span><span class="bname">Idea to Impact<small>AI research co-pilot</small></span></a>
+    <nav class="nav" aria-label="Main">{nav}</nav>
+    <a class="btn yellow navcta" href="agent.html">Try the agent <span class="arr">&rarr;</span></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div></div>
 </header>
+<div class="banner{' banner-home' if is_home else ''}"><div class="wrap">{banner}</div></div>
 <main class="wrap">
 {body}
 </main>
-<footer class="foot">
+<section class="ctaband">
   <div class="wrap">
-    <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital. Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
-    <p class="small">Three habits: <b>Verify</b> every reference and number. <b>De-identify</b>: never enter patient or personal data. <b>Disclose</b> how you used AI.</p>
+    <div class="cta-ico">{icon("spark")}</div>
+    <h2>Bring a research question.<br>Leave with a plan you can check.</h2>
+    <a class="btn yellow" href="agent.html">Run the research agent <span class="arr">&rarr;</span></a>
   </div>
+</section>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h3>About this session</h3>
+      <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital.</p>
+      <p>Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul class="flinks">{links}</ul>
+    </div>
+    <div>
+      <h3>Three habits</h3>
+      <ul class="habits">
+        <li>{icon("check", "fico")}<span><b>Verify</b> every reference and number.</span></li>
+        <li>{icon("shield", "fico")}<span><b>De-identify:</b> never enter patient or personal data.</span></li>
+        <li>{icon("pen", "fico")}<span><b>Disclose</b> how you used AI.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbar"><div class="wrap">Made for the YSAHS research methodology workshop. Practice data on this site is synthetic.</div></div>
 </footer>
+<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
 {js}
 </body>
 </html>
@@ -74,40 +135,75 @@ def tool_cards(items):
 
 
 def build_index():
-    body = """
+    tiles = [
+        ("agent.html", "agent", "Research agent", "Plans your question, searches PubMed live and checks its own citations."),
+        ("pubmed.html", "search", "Live PubMed", "Paste a search string and see real records with their PMIDs."),
+        ("prompts.html", "prompt", "Prompt library", "35 prompts for nine stages of research, ready to copy."),
+        ("platforms.html", "globe", "AI platforms", "International assistants, research tools and Indian platforms."),
+        ("addons.html", "plug", "Add-ons", "AI and references inside your browser, Word and Google Docs."),
+        ("skills.html", "file", "Skill files", "SKILL.md files so the AI follows research rules every time."),
+    ]
+    tile_html = "".join(
+        f'<a class="tile reveal" href="{h}">{icon(ic)}<h3>{E(t)}</h3><p>{E(d)}</p><span class="more">Open <span class="arr">&rarr;</span></span></a>'
+        for h, ic, t, d in tiles
+    )
+    kicker = "".join(f'<span style="--i:{i}">{"&nbsp;" if ch == " " else E(ch)}</span>' for i, ch in enumerate("Research methodology workshop"))
+    body = f"""
 <section class="hero">
-  <p class="kicker">YSAHS Annual Workshop on Research Methodology · 6 January 2027</p>
-  <h1>From Idea to Impact: AI as Your Research Co-Pilot</h1>
-  <p class="lead">Everything from the session in one place: a live research agent, a PubMed search box, a prompt library for every stage of research, AI platforms from India and abroad, add-ons, and skill files you can load into Claude, ChatGPT or Gemini.</p>
-  <div class="cta"><a class="btn primary" href="agent.html">Try the research agent</a><a class="btn" href="prompts.html">Open the prompt library</a></div>
+  <div class="hero-text">
+    <p class="kicker" aria-label="Research methodology workshop">{kicker}</p>
+    <h1>From idea to impact: AI as your research co-pilot</h1>
+    <div class="cta"><a class="btn yellow" href="agent.html">Try the research agent <span class="arr">&rarr;</span></a><a class="btn ghost" href="prompts.html">Open the prompts <span class="arr">&rarr;</span></a></div>
+  </div>
+  <div class="hero-side">
+    <p class="lead">A live research agent, a PubMed search box, prompts for every stage of research, AI platforms from India and abroad, add-ons and skill files: everything from the session in one place.</p>
+    <div class="callrow"><span class="callico">{icon("agent", "cico")}</span><span><small>Hands-on lab, built for this session</small><b>Plan, search, summarise, verify</b></span></div>
+  </div>
 </section>
 
-<section>
-  <h2>Hands-on: three exercises (15 minutes)</h2>
+<section class="infotiles">
+  <div class="itile t-grey reveal"><div class="ihead"><h3>Session</h3>{icon("spark", "tico")}</div><p>Wednesday 6 January 2027, 1:30 to 2:30 pm. Day 2 of the workshop, after statistics and before proposal writing.</p></div>
+  <div class="itile t-blue reveal"><div class="ihead"><h3>Who it is for</h3>{icon("globe", "tico")}</div><p>Faculty and first-year PG students of MSc, MPH and MHA programmes. No coding needed.</p></div>
+  <div class="itile t-yellow reveal"><div class="ihead"><h3>Bring</h3>{icon("pen", "tico")}</div><p>A phone or laptop, and one research idea from your own stream to test in the agent.</p></div>
+</section>
+
+<section class="split">
+  <blockquote class="quote reveal">
+    <p>The tool can draft, search and summarise. Only you can check it, sign it and defend it.</p>
+    <footer><span class="sig">Verify &middot; De-identify &middot; Disclose</span><span class="role">the three habits for this session</span></footer>
+  </blockquote>
+  <div class="split-main">
+    <h2 class="title">Everything from the session, in one place</h2>
+    <div class="tiles">{tile_html}</div>
+  </div>
+</section>
+
+<section class="band-grey">
+  <h2 class="title center">Hands-on: three exercises in 15 minutes</h2>
   <div class="grid three">
-    <article class="card step"><span class="num">1</span><h3>Question to search</h3><p>Open the <a href="agent.html">AI agent</a>. Type an idea from your own stream, for example <i>"waiting time in the OPD of a tertiary hospital"</i> (MHA) or <i>"anaemia in adolescent girls in Dakshina Kannada"</i> (MPH). Watch it build a PICO and a PubMed search, then search PubMed live.</p></article>
-    <article class="card step"><span class="num">2</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts.</p></article>
-    <article class="card step"><span class="num">3</span><h3>Make it yours</h3><p>Pick one prompt from the <a href="prompts.html">library</a>, replace the parts in [square brackets] with your topic, and run it in any AI tool. Then load a <a href="skills.html">skill file</a> and run it again. Compare the answers.</p></article>
+    <article class="card step reveal"><span class="num">01</span><h3>Question to search</h3><p>Open the <a href="agent.html">AI agent</a>. Type an idea from your own stream, for example <i>"waiting time in the OPD of a tertiary hospital"</i> (MHA) or <i>"anaemia in adolescent girls in Dakshina Kannada"</i> (MPH). Watch it build a PICO and a PubMed search, then search PubMed live.</p></article>
+    <article class="card step reveal"><span class="num">02</span><h3>Check the agent</h3><p>Open two PMIDs from the agent's table on PubMed. Does the abstract say what the table says? The agent checks its own citations. You still check the facts.</p></article>
+    <article class="card step reveal"><span class="num">03</span><h3>Make it yours</h3><p>Pick one prompt from the <a href="prompts.html">library</a>, replace the parts in [square brackets] with your topic, and run it in any AI tool. Then load a <a href="skills.html">skill file</a> and run it again. Compare the answers.</p></article>
   </div>
 </section>
 
 <section>
-  <h2>How this fits the two days</h2>
+  <h2 class="title center">How this fits the two days</h2>
   <div class="grid">
-    <article class="card"><h3>Day 1</h3><p>Aims, objectives and hypothesis; research ethics; literature search and library e-resources. Here: the agent and prompts help you sharpen a question and draft a search, and the ethics prompts help you prepare documents. The library session tells you what Yenepoya subscribes to: use that first.</p></article>
-    <article class="card"><h3>Day 2</h3><p>Research approaches; common statistical tests; proposal writing. Here: prompts for choosing a design and a test, writing analysis code, and drafting each part of a proposal. Your statistician and guide still check every choice.</p></article>
+    <article class="card reveal"><span class="daytag">Day 1</span><h3>Question, ethics, literature</h3><p>Aims, objectives and hypothesis; research ethics; literature search and library e-resources. Here: the agent and prompts help you sharpen a question and draft a search, and the ethics prompts help you prepare documents. The library session tells you what Yenepoya subscribes to: use that first.</p></article>
+    <article class="card reveal"><span class="daytag">Day 2</span><h3>Design, statistics, proposal</h3><p>Research approaches; common statistical tests; proposal writing. Here: prompts for choosing a design and a test, writing analysis code, and drafting each part of a proposal. Your statistician and guide still check every choice.</p></article>
   </div>
 </section>
 
-<section class="card rules">
-  <h2>Rules for using AI in research</h2>
+<section class="card rules reveal">
+  <h2 class="title">Rules for using AI in research</h2>
   <ol>
     <li><b>Verify.</b> Open every reference in PubMed. Re-check every number and every statistical result.</li>
     <li><b>De-identify.</b> No patient names, hospital numbers, phone numbers, photographs or ID numbers in any AI tool. Use synthetic data to practise.</li>
     <li><b>Disclose.</b> Say which tools you used and for what, as ICMJE and your journal require. AI is never an author.</li>
     <li><b>Stay the author.</b> You must be able to explain and defend every sentence and every choice.</li>
   </ol>
-  <p><a href="sample_dialysis_fatigue.csv" download>Download the synthetic practice dataset (CSV)</a> · no real patients.</p>
+  <p><a class="btn line" href="sample_dialysis_fatigue.csv" download>Download the synthetic practice dataset (CSV) <span class="arr">&rarr;</span></a> <span class="small">No real patients.</span></p>
 </section>
 """
     page("index.html", "Start", body)
@@ -125,7 +221,7 @@ def build_agent():
   <textarea id="q" rows="3" maxlength="600" placeholder="e.g. Does a WhatsApp reminder improve follow-up visits after cataract surgery?"></textarea>
   <div class="row">
     <input id="code" type="text" placeholder="Workshop code (shown on screen)" hidden>
-    <button id="run" class="btn primary">Run the agent</button>
+    <button id="run" class="btn solid">Run the agent</button>
   </div>
   <p class="small">Examples: <a href="#" class="ex">Prevalence of hypertension among fishermen in coastal Karnataka</a> · <a href="#" class="ex">Effect of a discharge-process redesign on discharge time in a tertiary hospital</a> · <a href="#" class="ex">Exercise during haemodialysis and fatigue</a></p>
 </section>
@@ -150,7 +246,7 @@ def build_pubmed():
 <section class="card">
   <label for="pq"><b>Search string</b></label>
   <textarea id="pq" rows="3" placeholder='e.g. ("Renal Dialysis"[Mesh] OR haemodialysis[tiab] OR hemodialysis[tiab]) AND (exercise[tiab] OR "Exercise Therapy"[Mesh]) AND fatigue[tiab]'></textarea>
-  <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn primary">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
+  <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn solid">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
 </section>
 <div id="pout"></div>
 """
@@ -171,7 +267,7 @@ def build_prompts():
   <div class="row actions"><button class="btn copy">Copy</button><a class="btn open" data-to="chatgpt">ChatGPT</a><a class="btn open" data-to="claude">Claude</a><a class="btn open" data-to="perplexity">Perplexity</a></div>
   <p class="warn"><b>Your check:</b> {E(check)}</p>
 </article>""")
-        parts.append(f'<section id="{sid}"><h2>{E(title)}</h2><div class="grid">{"".join(cards)}</div></section>')
+        parts.append(f'<section id="{sid}"><h2 class="title">{E(title)}</h2><div class="grid">{"".join(cards)}</div></section>')
     body = f"""
 <section class="hero small">
   <h1>Prompt library</h1>
@@ -192,9 +288,9 @@ def build_platforms():
   <input id="filter" type="search" placeholder="Filter, e.g. Kannada, PDF, free">
   <p class="small toc"><a href="#general">International assistants</a> · <a href="#research">Research tools</a> · <a href="#indian">Indian platforms</a></p>
 </section>
-<section id="general"><h2>International general assistants</h2>{tool_cards(GENERAL)}</section>
-<section id="research"><h2>Research-specific tools</h2>{tool_cards(RESEARCH)}</section>
-<section id="indian"><h2>Indian platforms</h2><p class="card warn-box">{E(NOTE_INDIAN)}</p>{tool_cards(INDIAN)}</section>
+<section id="general"><h2 class="title">International general assistants</h2>{tool_cards(GENERAL)}</section>
+<section id="research"><h2 class="title">Research-specific tools</h2>{tool_cards(RESEARCH)}</section>
+<section id="indian"><h2 class="title">Indian platforms</h2><p class="card warn-box">{E(NOTE_INDIAN)}</p>{tool_cards(INDIAN)}</section>
 """
     page("platforms.html", "Platforms", body)
 
@@ -244,10 +340,10 @@ def build_skills():
 <section class="hero small">
   <h1>Research skill files</h1>
   <p class="lead">A skill is a set of instructions saved as a SKILL.md file, so the AI follows the same research rules every time. Skills follow an open standard (agentskills.io), and the same text works as instructions in ChatGPT and Gemini.</p>
-  <div class="cta"><a class="btn primary" href="skills/all-research-skills.zip" download>Download all {len(names)} skills</a></div>
+  <div class="cta"><a class="btn solid" href="skills/all-research-skills.zip" download>Download all {len(names)} skills</a></div>
 </section>
 <section class="card">
-  <h2>How to use them</h2>
+  <h2 class="title">How to use them</h2>
   <ul>
     <li><b>Claude:</b> download a skill's zip, then upload it under Settings, Capabilities, Skills (where your plan offers Skills). Or paste the text into a Project's instructions.</li>
     <li><b>ChatGPT:</b> paste the text into a Project's instructions or a custom GPT's instructions.</li>

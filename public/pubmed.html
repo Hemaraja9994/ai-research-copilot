@@ -3,38 +3,71 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PubMed | Research Co-Pilot Lab</title>
+<title>PubMed | From Idea to Impact</title>
 <meta name="description" content="Hands-on AI tools, prompts and skill files for research: YSAHS Annual Workshop on Research Methodology, 6 January 2027.">
+<meta name="theme-color" content="#12284a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap bar">
-    <a class="brand" href="index.html"><span class="dot">AI</span> Research Co-Pilot Lab</a>
-    <button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('navopen')">Menu</button>
-  </div>
-  <nav class="wrap nav"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html" class="on">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a></nav>
+<body class="inner">
+<div class="strip"><div class="wrap">
+  <span><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg> Annual Workshop on Research Methodology, YSAHS</span>
+  <span class="strip-r"><svg class="sico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg> Day 2 &middot; Wed 6 Jan 2027 &middot; 1:30 to 2:30 pm</span>
+</div></div>
+<header class="top" id="top">
+  <div class="wrap"><div class="bar">
+    <a class="brand" href="index.html"><span class="mark"><svg class="mico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></span><span class="bname">Idea to Impact<small>AI research co-pilot</small></span></a>
+    <nav class="nav" aria-label="Main"><a href="index.html">Start</a><a href="agent.html">AI agent</a><a href="pubmed.html" class="on">PubMed</a><a href="prompts.html">Prompts</a><a href="platforms.html">Platforms</a><a href="addons.html">Add-ons</a><a href="skills.html">Skill files</a></nav>
+    <a class="btn yellow navcta" href="agent.html">Try the agent <span class="arr">&rarr;</span></a>
+    <button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div></div>
 </header>
-<main class="wrap">
-
-<section class="hero small">
+<div class="banner"><div class="wrap"><section class="hero small">
   <h1>Live PubMed search</h1>
   <p class="lead">Paste a search string (from the agent, a prompt, or your own) and see the real records with their PMIDs. Free, no AI involved.</p>
-</section>
+</section></div></div>
+<main class="wrap">
+
 <section class="card">
   <label for="pq"><b>Search string</b></label>
   <textarea id="pq" rows="3" placeholder='e.g. ("Renal Dialysis"[Mesh] OR haemodialysis[tiab] OR hemodialysis[tiab]) AND (exercise[tiab] OR "Exercise Therapy"[Mesh]) AND fatigue[tiab]'></textarea>
-  <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn primary">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
+  <div class="row"><select id="pn"><option>5</option><option selected>8</option><option>10</option></select><button id="prun" class="btn solid">Search PubMed</button><a id="popen" class="btn" target="_blank" rel="noopener" href="https://pubmed.ncbi.nlm.nih.gov">Open in PubMed</a></div>
 </section>
 <div id="pout"></div>
 
 </main>
-<footer class="foot">
+<section class="ctaband">
   <div class="wrap">
-    <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital. Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
-    <p class="small">Three habits: <b>Verify</b> every reference and number. <b>De-identify</b>: never enter patient or personal data. <b>Disclose</b> how you used AI.</p>
+    <div class="cta-ico"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/><circle cx="24" cy="24" r="4"/></svg></div>
+    <h2>Bring a research question.<br>Leave with a plan you can check.</h2>
+    <a class="btn yellow" href="agent.html">Run the research agent <span class="arr">&rarr;</span></a>
   </div>
+</section>
+<footer class="foot">
+  <div class="wrap cols">
+    <div>
+      <h3>About this session</h3>
+      <p><strong>From Idea to Impact: AI as Your Research Co-Pilot.</strong> Hemaraja Nayaka S, Associate Professor, Department of Audiology and Speech-Language Pathology, Yenepoya Medical College Hospital.</p>
+      <p>Annual Workshop on Research Methodology, Scientific Review Board, YSAHS, 6 January 2027.</p>
+    </div>
+    <div>
+      <h3>Pages</h3>
+      <ul class="flinks"><li><a href="index.html">Start</a></li><li><a href="agent.html">AI agent</a></li><li><a href="pubmed.html">PubMed</a></li><li><a href="prompts.html">Prompts</a></li><li><a href="platforms.html">Platforms</a></li><li><a href="addons.html">Add-ons</a></li><li><a href="skills.html">Skill files</a></li></ul>
+    </div>
+    <div>
+      <h3>Three habits</h3>
+      <ul class="habits">
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 24l6 6 11-12"/></svg><span><b>Verify</b> every reference and number.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6l15 6v11c0 9-6 16-15 19C15 39 9 32 9 23V12z"/><path d="M18 24h12"/></svg><span><b>De-identify:</b> never enter patient or personal data.</span></li>
+        <li><svg class="fico" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-12L32 8l8 8-18 18z"/><path d="M28 12l8 8M10 38l12-4"/></svg><span><b>Disclose</b> how you used AI.</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="fbar"><div class="wrap">Made for the YSAHS research methodology workshop. Practice data on this site is synthetic.</div></div>
 </footer>
-<script src="js/app.js"></script><script src="js/pubmed.js"></script>
+<a class="totop" href="#top" aria-label="Back to top">&uarr;</a>
+<script src="js/app.js"></script><script src="js/ui.js"></script><script src="js/pubmed.js"></script>
 </body>
 </html>
