@@ -3,7 +3,8 @@
 Hands-on website for the talk "From Idea to Impact: AI as Your Research Co-Pilot"
 (YSAHS Annual Workshop on Research Methodology, 6 January 2027).
 
-It is one Cloudflare Worker: the pages in `public/` plus a small API in `src/worker.js`.
+Live at https://idea-to-impact.pages.dev. It is one Cloudflare Pages project: the pages in `public/`
+plus a small API in `src/worker.js`, run by `functions/api/[[path]].js`.
 
 | Page | What it does | Needs an AI key? |
 |---|---|---|
@@ -17,17 +18,18 @@ It is one Cloudflare Worker: the pages in `public/` plus a small API in `src/wor
 
 ## Deploy without a terminal (Cloudflare dashboard)
 
-1. Put this folder in a GitHub repository (private is fine).
-2. Cloudflare dashboard > Workers & Pages > Create > Import a repository > pick the repo.
-   Leave the build command empty. The deploy command is `npx wrangler deploy`.
-   Cloudflare reads `wrangler.jsonc`, so the Worker is named `ai-research-copilot`.
-3. After the first deploy, open the Worker > Settings > Variables and Secrets and add:
+1. Cloudflare dashboard > Workers & Pages > Create > Pages > Import an existing Git repository
+   (on some screens: "Looking to deploy Pages? Get started") > pick this repository.
+2. Project name: `idea-to-impact` (this sets the address `idea-to-impact.pages.dev`).
+   Production branch: `main`. Framework preset: None. Build command: leave empty.
+   Build output directory: `public`. Save and Deploy.
+3. Open the project > Settings > Variables and Secrets (Production) and add:
    - `GEMINI_API_KEY` (type: Secret). Make it in Google AI Studio > Get API key.
    - `WORKSHOP_CODE` (Secret, optional): a short word you show on the screen in the hall.
      Only people who know it can use the AI steps.
    - `NCBI_EMAIL` (Text, optional) and `NCBI_API_KEY` (Secret, optional) for PubMed.
-4. Redeploy (Deployments > Retry, or push any change). The site is at
-   `https://ai-research-copilot.<your-subdomain>.workers.dev`.
+4. Deployments > the latest one > Retry deployment, so the key takes effect.
+   The site is at `https://idea-to-impact.pages.dev`.
 
 The site works without any key: only the AI agent's steps 1, 3 and 4 switch off,
 and the page says so.
